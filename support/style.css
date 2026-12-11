@@ -917,3 +917,27 @@ html[data-theme="senior"] .privacy-card p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Responsive help grid (auto-adjust) ===== */
+.support-page .help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+}
+.support-page .help-card {
+  min-width: 0;
+  height: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.support-page .help-card ol,
+.support-page .help-card ul {
+  margin: 10px 0 0;
+  padding-left: 1.4em;
+}
+.support-page .help-card li {
+  margin-bottom: 6px;
+}

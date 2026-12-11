@@ -1026,3 +1026,20 @@ html[data-theme="senior"] .nidar-primary-btn {
     contain: layout;
   }
 }
+
+
+/* Theme-Aware Glossy Green Header Links */
+html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav-links a, 
+html:not([data-theme="dark"]):not([data-theme="senior"]) header a, 
+html:not([data-theme="dark"]):not([data-theme="senior"]) .desktop-menu a {
+  color: #004d40 !important;
+  font-weight: 700 !important;
+  text-shadow: 0.5px 0.5px 1px rgba(0, 77, 64, 0.2);
+  transition: color 0.3s ease;
+}
+
+html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav-links a:hover, 
+html:not([data-theme="dark"]):not([data-theme="senior"]) header a:hover, 
+html:not([data-theme="dark"]):not([data-theme="senior"]) .desktop-menu a:hover {
+  color: #00b894 !important;
+}

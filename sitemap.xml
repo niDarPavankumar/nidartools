@@ -34,28 +34,10 @@
   <url><loc>https://nidartools.com/namocrux/</loc><priority>0.90</priority></url>
 
   <!-- SEO Content Guide Pages (All 21 Tools) -->
-  <url><loc>https://nidartools.com/content/age-calculator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/ats-checker/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/background-remover/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/base64-encoder-decoder/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/construction-cost-estimator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/emi-calculator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/favicon-generator/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/content/gst-calculator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/image-compressor/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/content/image-format-converter/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/image-resizer/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/image-to-pdf/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/json-formatter/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/namocrux/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/content/password-generator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/pdf-merger-splitter/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/pdf-to-word/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/percentage-calculator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/qr-generator/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/word-counter/</loc><priority>0.85</priority></url>
-  <url><loc>https://nidartools.com/content/word-to-pdf/</loc><priority>0.85</priority></url>
-<url>
+  <url>
 <loc>https://nidartools.com/compound-interest-calculator/</loc>
 <priority>0.90</priority>
 </url>
@@ -66,10 +48,6 @@
 <url>
 <loc>https://nidartools.com/sip-calculator/</loc>
 <priority>0.90</priority>
-</url>
-<url>
-<loc>https://nidartools.com/content/sip-calculator/</loc>
-<priority>0.85</priority>
 </url>
 <url>
 <loc>https://nidartools.com/unit-converter/</loc>
@@ -130,4 +108,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+<url>
+<loc>https://nidartools.com/pro-pdf-editor/</loc>
+<priority>0.90</priority>
+</url>
+  <!-- Finance Blog Pages -->
+  <url><loc>https://nidartools.com/blog/</loc><priority>0.85</priority></url>
+  <url><loc>https://nidartools.com/blog/business-loan-guide/</loc><priority>0.80</priority></url>
 </urlset>

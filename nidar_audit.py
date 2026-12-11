@@ -6,7 +6,7 @@ SITE = "https://nidartools.com"
 os.chdir(os.path.expanduser("~/nidartools"))
 LIVE = "--live" in sys.argv
 
-NON_TOOLS = {"about","ai-career-tools","calculators","contact","developer-tools",
+NON_TOOLS = {"about","blog","ai-career-tools","calculators","contact","developer-tools",
  "faq","image-tools","pdf-tools","privacy-policy","support","terms","text-tools",
  "user-guide","archive","content","functions","assets","backups"}
 GUIDE_ALIAS = {"icon-kit-generator":["favicon-generator"],
