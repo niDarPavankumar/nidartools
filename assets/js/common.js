@@ -84,69 +84,15 @@
         });
     }
 
-    /* ---------- Theme System ---------- */
+    /* ---------- Theme System (Single Clean Light Theme) ---------- */
 
     function initTheme() {
-
-        const themeButton = document.getElementById('themeToggle');
-
-        if (!themeButton) return;
-
-        const savedTheme =
-            localStorage.getItem('nidar_theme') ||
-            localStorage.getItem('theme') ||
-            'light';
-
-        function applyTheme(theme) {
-
-            document.documentElement.setAttribute(
-                'data-theme',
-                theme
-            );
-
-            document.body.classList.remove(
-                'dark',
-                'senior-theme'
-            );
-
-            if (theme === 'dark') {
-                document.body.classList.add('dark');
-                themeButton.textContent = '☀️';
-                themeButton.title = 'Switch to Senior Theme';
-
-            } else if (theme === 'senior') {
-                document.body.classList.add('senior-theme');
-                themeButton.textContent = '👓';
-                themeButton.title = 'Switch to Light Theme';
-
-            } else {
-                themeButton.textContent = '🌙';
-                themeButton.title = 'Switch to Dark Theme';
-            }
-
-            localStorage.setItem('nidar_theme', theme);
-            localStorage.setItem('theme', theme);
-        }
-
-        applyTheme(savedTheme);
-
-        themeButton.addEventListener('click', function () {
-
-            const current =
-                localStorage.getItem('nidar_theme') || 'light';
-
-            let next;
-
-            if (current === 'light') {
-                next = 'dark';
-            } else if (current === 'dark') {
-                next = 'senior';
-            } else {
-                next = 'light';
-            }
-
-            applyTheme(next);
-        });
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.body.classList.remove('dark', 'senior-theme');
+        try {
+            localStorage.setItem('nidar_theme', 'light');
+            localStorage.setItem('theme', 'light');
+        } catch (e) {}
     }
 
     /* ---------- Mobile Menu ---------- */
