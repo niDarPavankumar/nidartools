@@ -160,6 +160,14 @@
       if (unitSelect) unitSelect.value = "mm";
       if (imgWidth) imgWidth.value = "35";
       if (imgHeight) imgHeight.value = "45";
+    } else if (val === "213x213px") {
+      if (unitSelect) unitSelect.value = "px";
+      if (imgWidth) imgWidth.value = "213";
+      if (imgHeight) imgHeight.value = "213";
+    } else if (val === "300x80px") {
+      if (unitSelect) unitSelect.value = "px";
+      if (imgWidth) imgWidth.value = "300";
+      if (imgHeight) imgHeight.value = "80";
     }
   });
 
@@ -312,29 +320,78 @@
         const formatChoice = formatSelect ? formatSelect.value : "jpeg";
         const mimeType = formatChoice === "png" ? "image/png" : "image/jpeg";
 
-        // फाईल साईझ टार्गेटनुसार गुणवत्ता अ‍ॅडजस्ट करणे
-        let quality = 0.90;
-        const targetSizeInput = parseFloat(fileSizeVal?.value) || 50;
+        // फाईल साईझ टार्गेटनुसार अचूक कॉम्प्रेसन (Binary Search Quality Loop)
+        const targetSizeInput = parseFloat(fileSizeVal?.value) || 0;
         const targetUnit = fileSizeUnit?.value || "kb";
-        let targetBytes = targetSizeInput * 1024;
+        let targetBytes = targetSizeInput > 0 ? targetSizeInput * 1024 : 0;
         if (targetUnit === "mb") targetBytes *= 1024;
 
-        // कॉलबॅकद्वारे आऊटपुट जनरेट करणे
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            throw new Error("इमेज प्रोसेस करण्यात अयशस्वी.");
+        if (sizeWarning) hide(sizeWarning);
+
+        const toBlobAsync = (cvs, type, q) =>
+          new Promise((resolve) => cvs.toBlob((b) => resolve(b), type, q));
+
+        (async () => {
+          try {
+            let finalBlob = null;
+
+            if (mimeType === "image/png" || targetBytes <= 0) {
+              finalBlob = await toBlobAsync(canvas, mimeType, 0.92);
+              if (mimeType === "image/png" && targetBytes > 0 && finalBlob && finalBlob.size > targetBytes && sizeWarning) {
+                sizeWarning.textContent = "💡 PNG format is lossless; switch Format to JPEG / JPG to hit exact KB targets.";
+                show(sizeWarning);
+              }
+            } else {
+              let highBlob = await toBlobAsync(canvas, mimeType, 0.95);
+              if (highBlob && highBlob.size <= targetBytes) {
+                finalBlob = highBlob;
+              } else {
+                let low = 0.05;
+                let high = 0.95;
+                let bestBlob = null;
+
+                for (let i = 0; i < 9; i++) {
+                  const mid = (low + high) / 2;
+                  const testBlob = await toBlobAsync(canvas, mimeType, mid);
+                  if (!testBlob) break;
+                  if (testBlob.size <= targetBytes) {
+                    bestBlob = testBlob;
+                    low = mid;
+                  } else {
+                    high = mid;
+                  }
+                }
+
+                if (bestBlob) {
+                  finalBlob = bestBlob;
+                } else {
+                  finalBlob = await toBlobAsync(canvas, mimeType, 0.05);
+                  if (finalBlob && finalBlob.size > targetBytes && sizeWarning) {
+                    sizeWarning.textContent = "⚠️ Minimum possible size at these dimensions is " + formatBytes(finalBlob.size) + ". Reduce pixel width/height for smaller KB.";
+                    show(sizeWarning);
+                  }
+                }
+              }
+            }
+
+            if (!finalBlob) {
+              throw new Error("इमेज प्रोसेस करण्यात अयशस्वी.");
+            }
+
+            processedBlob = finalBlob;
+            if (newFileSize) newFileSize.textContent = formatBytes(finalBlob.size);
+
+            if (loadingSpinner) hide(loadingSpinner);
+            processBtn.disabled = false;
+            show(resultCard);
+            resultCard.scrollIntoView({ behavior: "smooth" });
+          } catch (innerErr) {
+            console.error(innerErr);
+            alert("प्रोसेस करताना काही त्रुटी आली.");
+            if (loadingSpinner) hide(loadingSpinner);
+            processBtn.disabled = false;
           }
-          processedBlob = blob;
-
-          if (newFileSize) newFileSize.textContent = formatBytes(blob.size);
-
-          if (loadingSpinner) hide(loadingSpinner);
-          processBtn.disabled = false;
-          show(resultCard);
-
-          // स्क्रोल करून परिणाम दाखवणे
-          resultCard.scrollIntoView({ behavior: "smooth" });
-        }, mimeType, quality);
+        })();
 
       } catch (err) {
         console.error(err);
