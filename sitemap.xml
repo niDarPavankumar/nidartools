@@ -112,6 +112,12 @@
 <loc>https://nidartools.com/pro-pdf-editor/</loc>
 <priority>0.90</priority>
 </url>
+    <url>
+    <loc>https://nidartools.com/content/image-resizer/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.85</priority>
+  </url>
+
   <!-- Finance Blog Pages -->
   <url><loc>https://nidartools.com/blog/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/blog/business-loan-guide/</loc><priority>0.80</priority></url>
