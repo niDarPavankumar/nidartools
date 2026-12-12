@@ -1053,3 +1053,62 @@ html[data-theme="senior"] .upload-zone {
     padding: 6px 9px;
   }
 }
+
+/* =========================================================
+   SENIOR THEME VISIBILITY FIXES (IMAGE RESIZER)
+   ========================================================= */
+body.senior-theme .resizer-page,
+html[data-theme="senior"] .resizer-page {
+  color: #0f172a !important;
+}
+
+body.senior-theme .tool-hero h1,
+body.senior-theme .tool-hero p,
+body.senior-theme .workspace-card,
+body.senior-theme .workspace-card h2,
+body.senior-theme .workspace-card h3,
+body.senior-theme .workspace-card p,
+body.senior-theme .workspace-card span,
+body.senior-theme .workspace-card label,
+body.senior-theme .workspace-card strong,
+body.senior-theme .result-card,
+body.senior-theme .result-card h2,
+body.senior-theme .result-card p,
+body.senior-theme .result-card span,
+body.senior-theme .result-card strong,
+body.senior-theme .info-card,
+body.senior-theme .info-card h3,
+body.senior-theme .info-card p,
+body.senior-theme .seo-guide-card,
+body.senior-theme .seo-guide-card h2,
+body.senior-theme .seo-guide-card h3,
+body.senior-theme .seo-guide-card p,
+body.senior-theme .seo-guide-card li,
+html[data-theme="senior"] .workspace-card *,
+html[data-theme="senior"] .result-card * {
+  color: #0f172a !important;
+}
+
+body.senior-theme .workspace-card,
+body.senior-theme .result-card,
+body.senior-theme .info-card {
+  background: #ffffff !important;
+  border: 2px solid #94a3b8 !important;
+}
+
+body.senior-theme .meta-box,
+body.senior-theme .file-meta-item,
+body.senior-theme input,
+body.senior-theme select {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1.5px solid #64748b !important;
+  font-size: 16px !important;
+}
+
+body.senior-theme .primary-btn,
+body.senior-theme .select-btn,
+body.senior-theme .download-btn {
+  color: #ffffff !important;
+  font-size: 17px !important;
+}

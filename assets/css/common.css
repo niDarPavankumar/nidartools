@@ -1349,3 +1349,55 @@ html[data-theme="senior"] .nidar-nav.is-open .nidar-dropdown-btn { color: #fffff
         display: none;
     }
 }
+
+/* =========================================================
+   SENIOR THEME (HIGH CONTRAST & LARGE READABLE TEXT)
+   ========================================================= */
+body.senior-theme,
+html[data-theme="senior"] body {
+  background-color: #faf8f5 !important;
+  color: #0f172a !important;
+  font-size: 18px !important;
+}
+
+body.senior-theme header,
+body.senior-theme .site-header,
+body.senior-theme .nidar-header,
+html[data-theme="senior"] header {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+body.senior-theme header a,
+body.senior-theme nav a,
+body.senior-theme .nidar-nav a,
+body.senior-theme .nav-links a,
+body.senior-theme .nidar-menu-btn,
+body.senior-theme .nidar-search-btn,
+html[data-theme="senior"] header a,
+html[data-theme="senior"] nav a {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+}
+
+body.senior-theme header a:hover,
+body.senior-theme nav a:hover {
+  color: #047857 !important;
+  text-decoration: underline !important;
+}
+
+body.senior-theme footer,
+body.senior-theme .site-footer,
+body.senior-theme .nidar-footer {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-top: 2px solid #cbd5e1 !important;
+}
+
+body.senior-theme footer a,
+body.senior-theme footer h3,
+body.senior-theme footer h4,
+body.senior-theme footer p {
+  color: #0f172a !important;
+}
