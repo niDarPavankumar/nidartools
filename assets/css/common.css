@@ -1355,49 +1355,62 @@ html[data-theme="senior"] .nidar-nav.is-open .nidar-dropdown-btn { color: #fffff
    ========================================================= */
 body.senior-theme,
 html[data-theme="senior"] body {
-  background-color: #faf8f5 !important;
-  color: #0f172a !important;
+  background-color: #0b0f17 !important;
+  color: #ffffff !important;
   font-size: 18px !important;
 }
 
-body.senior-theme header,
-body.senior-theme .site-header,
 body.senior-theme .nidar-header,
-html[data-theme="senior"] header {
-  background-color: #ffffff !important;
-  border-bottom: 2px solid #cbd5e1 !important;
+body.senior-theme .nidar-navbar,
+html[data-theme="senior"] .nidar-header {
+  background-color: #0b0f17 !important;
+  border-bottom: 2px solid #334155 !important;
 }
 
-body.senior-theme header a,
-body.senior-theme nav a,
+body.senior-theme .nidar-logo-text,
 body.senior-theme .nidar-nav a,
-body.senior-theme .nav-links a,
-body.senior-theme .nidar-menu-btn,
+body.senior-theme .nidar-dropdown-btn,
 body.senior-theme .nidar-search-btn,
-html[data-theme="senior"] header a,
-html[data-theme="senior"] nav a {
-  color: #0f172a !important;
+body.senior-theme .nidar-theme-btn,
+body.senior-theme .nidar-menu-toggle,
+html[data-theme="senior"] .nidar-nav a,
+html[data-theme="senior"] .nidar-dropdown-btn,
+html[data-theme="senior"] .nidar-menu-toggle {
+  color: #ffffff !important;
   font-weight: 700 !important;
   font-size: 16px !important;
 }
 
-body.senior-theme header a:hover,
-body.senior-theme nav a:hover {
-  color: #047857 !important;
-  text-decoration: underline !important;
+body.senior-theme .nidar-nav a:hover,
+body.senior-theme .nidar-dropdown-btn:hover {
+  color: #fde047 !important;
 }
 
-body.senior-theme footer,
-body.senior-theme .site-footer,
-body.senior-theme .nidar-footer {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-  border-top: 2px solid #cbd5e1 !important;
+body.senior-theme .nidar-nav.is-open,
+body.senior-theme .nidar-dropdown-menu {
+  background-color: #111827 !important;
+  border: 1.5px solid #475569 !important;
 }
 
-body.senior-theme footer a,
-body.senior-theme footer h3,
-body.senior-theme footer h4,
-body.senior-theme footer p {
-  color: #0f172a !important;
+body.senior-theme .nidar-dropdown-menu a,
+body.senior-theme .nidar-dropdown-section strong {
+  color: #ffffff !important;
+}
+
+body.senior-theme .nidar-dropdown-section strong {
+  color: #fde047 !important;
+}
+
+body.senior-theme .nidar-footer,
+body.senior-theme footer {
+  background-color: #0b0f17 !important;
+  color: #ffffff !important;
+  border-top: 2px solid #334155 !important;
+}
+
+body.senior-theme .nidar-footer a,
+body.senior-theme .nidar-footer h3,
+body.senior-theme .nidar-footer h4,
+body.senior-theme .nidar-footer p {
+  color: #ffffff !important;
 }
