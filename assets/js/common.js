@@ -88,11 +88,67 @@
 
     function initTheme() {
         document.documentElement.setAttribute('data-theme', 'light');
-        document.body.classList.remove('dark', 'senior-theme');
+        document.documentElement.classList.remove('dark', 'dark-mode', 'senior-theme');
+        if (document.body) {
+            document.body.classList.remove('dark', 'dark-mode', 'senior-theme');
+        }
         try {
             localStorage.setItem('nidar_theme', 'light');
             localStorage.setItem('theme', 'light');
         } catch (e) {}
+
+        if (!document.getElementById('nidar-force-light-theme')) {
+            const st = document.createElement('style');
+            st.id = 'nidar-force-light-theme';
+            st.textContent = `
+                html, body {
+                    background: linear-gradient(180deg, #e6f7f1 0%, #f4fbf8 38%, #f8fafc 100%) !important;
+                    color: #0f172a !important;
+                }
+                main h1, .tool-hero h1, .hero h1, .pro-hero h1, .page-header h1, .container > h1,
+                main h2, .section-heading h2, .how-section h2,
+                main > p, .tool-hero p, .hero p, .pro-hero p, .section-heading p, .subtitle, .tool-subtitle {
+                    color: #0f172a !important;
+                }
+                .workspace-card, .tool-card, .calculator-card, .card, .box,
+                .step-card, .feature-card, .info-card, .result-card, .stat-card,
+                .seo-guide-card, .guide-card, .content-card {
+                    background: #ffffff !important;
+                    color: #0f172a !important;
+                    border: 1px solid #d1fae5 !important;
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+                }
+                .workspace-card h2, .workspace-card h3, .workspace-card h4,
+                .workspace-card p, .workspace-card span, .workspace-card label, .workspace-card strong,
+                .tool-card h2, .tool-card h3, .tool-card p, .tool-card label, .tool-card span,
+                .calculator-card h2, .calculator-card h3, .calculator-card p, .calculator-card label, .calculator-card span,
+                .step-card h3, .step-card h4, .step-card p, .step-card span,
+                .feature-card h3, .feature-card h4, .feature-card p, .feature-card span,
+                .info-card h3, .info-card h4, .info-card p, .info-card span,
+                .result-card h2, .result-card h3, .result-card p, .result-card span, .result-card strong,
+                .stat-card h3, .stat-card p, .stat-card span,
+                .seo-guide-card h2, .seo-guide-card h3, .seo-guide-card p, .seo-guide-card li {
+                    color: #0f172a !important;
+                }
+                input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+                select, textarea {
+                    background: #ffffff !important;
+                    color: #0f172a !important;
+                    border: 1px solid #cbd5e1 !important;
+                }
+                button.secondary-btn, button.btn-secondary, button.reset-btn, button.clear-btn,
+                .btn-outline, .btn-light, a.btn-secondary {
+                    background: #f1f5f9 !important;
+                    color: #0f172a !important;
+                    border: 1px solid #cbd5e1 !important;
+                }
+                button.primary-btn, button.btn-primary, button.select-btn, button.download-btn,
+                button.calculate-btn, button.generate-btn, button.convert-btn, .btn-success {
+                    color: #ffffff !important;
+                }
+            `;
+            document.head.appendChild(st);
+        }
     }
 
     /* ---------- Mobile Menu ---------- */

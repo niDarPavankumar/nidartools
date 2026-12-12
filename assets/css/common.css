@@ -1398,3 +1398,58 @@ html[data-theme="senior"] .nidar-nav.is-open .nidar-dropdown-btn { color: #fffff
     color: #0f172a !important;
     font-weight: 700 !important;
 }
+
+
+/* =========================================================
+   UNIFIED NAMOCRUX LIGHT THEME ACROSS ALL TOOLS & FOOTER
+   ========================================================= */
+html, body {
+    background: linear-gradient(180deg, #e6f7f1 0%, #f4fbf8 38%, #f8fafc 100%) !important;
+    color: #0f172a !important;
+}
+
+.nidar-footer {
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+.nidar-footer-column h3 {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+.nidar-footer-column a {
+    color: #334155 !important;
+    font-weight: 500 !important;
+}
+
+.nidar-footer-column a:hover {
+    color: #047857 !important;
+}
+
+.nidar-social-icon {
+    color: #0f172a !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.nidar-social-icon:hover {
+    color: #ffffff !important;
+    background: #047857 !important;
+    border-color: #047857 !important;
+}
+
+.nidar-footer-divider {
+    background: #e2e8f0 !important;
+}
+
+.nidar-developed-label,
+.nidar-copyright {
+    color: #475569 !important;
+}
+
+.nidar-developed-name {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
