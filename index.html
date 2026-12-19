@@ -12,6 +12,57 @@
     <link rel="canonical" href="https://nidartools.com/">
     <meta name="description" content="Free online tools by niDar Tools for image editing, PDF conversion, calculators, text utilities, developer tools and more.">                                                                      
     <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="niDar Tools">
+    <meta property="og:title" content="niDar Tools | Free Online Tools for Images, PDF, Text & More">
+    <meta property="og:description" content="Free online tools by niDar Tools for image editing, PDF conversion, calculators, text utilities, developer tools and more.">
+    <meta property="og:url" content="https://nidartools.com/">
+    <meta property="og:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="niDar Tools | Free Online Tools for Images, PDF, Text & More">
+    <meta name="twitter:description" content="Free online tools by niDar Tools for image editing, PDF conversion, calculators, text utilities, developer tools and more.">
+    <meta name="twitter:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+
+    <!-- Structured Data: WebSite + Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://nidartools.com/#website",
+          "url": "https://nidartools.com/",
+          "name": "niDar Tools",
+          "description": "Free online tools by niDar Tools for image editing, PDF conversion, calculators, text utilities, developer tools and more.",
+          "publisher": { "@id": "https://nidartools.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://nidartools.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://nidartools.com/#organization",
+          "name": "niDar Tools",
+          "url": "https://nidartools.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nidartools.com/assets/images/nidar-logo.png"
+          },
+          "sameAs": [
+            "https://www.facebook.com/share/1DXZ4PCTE8/",
+            "https://www.instagram.com/nidartools/",
+            "https://t.me/nidartools"
+          ]
+        }
+      ]
+    }
+    </script>
     
     <!-- Using inline premium CSS to avoid old style.css errors and enforce NamoCrux theme -->
     <link rel="preload" href="/assets/css/common.css?v=20261212" as="style" onload="this.onload=null;this.rel='stylesheet'" data-nidar-common-css="true">
@@ -159,6 +210,9 @@
         html { scrollbar-gutter: stable; }
         .nidar-tool-icon { height: 40px; line-height: 40px; overflow: hidden; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
         .nidar-filter-btn { line-height: 1.4; }
+
+        /* CLS fix: reserve space for dynamically injected footer */
+        #site-footer { min-height: 420px; }
         @media (min-width: 768px) {
             .namocrux-hero { min-height: 420px; }
             .nidar-tool-card { min-height: 190px; }

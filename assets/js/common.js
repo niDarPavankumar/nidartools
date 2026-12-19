@@ -451,7 +451,7 @@ function applyHashFilter() {
                 
                 // स्मूथ स्क्रोल
                 setTimeout(() => {
-                    const toolsSection = document.querySelector('.nidar-tool-grid') || document.querySelector('.hero').nextElementSibling;
+                    const toolsSection = document.querySelector('.nidar-tools-grid') || document.querySelector('.hero').nextElementSibling;
                     if(toolsSection) {
                         toolsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         window.scrollBy(0, -100); // हेडरसाठी थोडी जागा सोडा
