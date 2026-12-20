@@ -874,69 +874,6 @@ button:focus-visible, select:focus-visible {
   color: var(--muted);
 }
 
-/* Senior / High Contrast */
-
-html[data-theme="senior"] .nidar-home-hero,
-html[data-theme="senior"] .nidar-tool-card,
-html[data-theme="senior"] .nidar-feature-card,
-html[data-theme="senior"] .nidar-home-cta,
-html[data-theme="senior"] .nidar-filter-btn {
-  background: #000000;
-  border: 2px solid #ffffff;
-  box-shadow: none;
-}
-
-html[data-theme="senior"] .nidar-home-hero h1,
-html[data-theme="senior"] .nidar-home-hero p,
-html[data-theme="senior"] .nidar-section-heading h2,
-html[data-theme="senior"] .nidar-tool-card h3,
-html[data-theme="senior"] .nidar-feature-card h3,
-html[data-theme="senior"] .nidar-home-cta h2 {
-  color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-home-hero h1 span,
-html[data-theme="senior"] .nidar-hero-badge,
-html[data-theme="senior"] .nidar-section-label,
-html[data-theme="senior"] .nidar-tool-icon,
-html[data-theme="senior"] .nidar-tool-arrow {
-  color: #ffff00;
-}
-
-html[data-theme="senior"] .nidar-home-hero p,
-html[data-theme="senior"] .nidar-section-heading p,
-html[data-theme="senior"] .nidar-tool-card p,
-html[data-theme="senior"] .nidar-feature-card p,
-html[data-theme="senior"] .nidar-home-cta p {
-  color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-tool-icon {
-  background: #000000;
-  border: 2px solid #ffffff;
-}
-
-html[data-theme="senior"] .nidar-filter-btn {
-  color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-filter-btn.active,
-html[data-theme="senior"] .nidar-filter-btn:hover {
-  background: #ffff00;
-  color: #000000;
-  border-color: #ffff00;
-}
-
-html[data-theme="senior"] .nidar-secondary-btn {
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-primary-btn {
-  background: #ffff00;
-  color: #000000;
-}
-
 /* Responsive Home */
 
 @media (max-width: 1050px) {
@@ -1025,21 +962,4 @@ html[data-theme="senior"] .nidar-primary-btn {
     min-height: 900px;
     contain: layout;
   }
-}
-
-
-/* Theme-Aware Glossy Green Header Links */
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav-links a, 
-html:not([data-theme="dark"]):not([data-theme="senior"]) header a, 
-html:not([data-theme="dark"]):not([data-theme="senior"]) .desktop-menu a {
-  color: #004d40 !important;
-  font-weight: 700 !important;
-  text-shadow: 0.5px 0.5px 1px rgba(0, 77, 64, 0.2);
-  transition: color 0.3s ease;
-}
-
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav-links a:hover, 
-html:not([data-theme="dark"]):not([data-theme="senior"]) header a:hover, 
-html:not([data-theme="dark"]):not([data-theme="senior"]) .desktop-menu a:hover {
-  color: #00b894 !important;
 }

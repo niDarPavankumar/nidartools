@@ -284,30 +284,6 @@ html[data-theme="light"] {
 }
 
 
-/* ---------- Dark Theme ---------- */
-
-html[data-theme="dark"] {
-    --bg: #0b0f19;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --card: #172235;
-    --primary: #4caf50;
-    --border: #334155;
-}
-
-
-/* ---------- High Contrast / Senior Theme ---------- */
-
-html[data-theme="senior"] {
-    --bg: #000000;
-    --text: #ffffff;
-    --muted: #ffffff;
-    --card: #111111;
-    --primary: #ffff00;
-    --border: #ffffff;
-}
-
-
 /* ---------- Global Theme Transition ---------- */
 
 html,
@@ -321,95 +297,6 @@ body,
 .card,
 footer {
     /* PageSpeed Fix */
-}
-
-
-/* ---------- High Contrast Improvements ---------- */
-
-html[data-theme="senior"] body {
-    font-size: 17px;
-    line-height: 1.6;
-}
-
-html[data-theme="senior"] .nidar-header {
-    border-bottom: 2px solid #ffffff;
-}
-
-html[data-theme="senior"] .nidar-nav a,
-html[data-theme="senior"] .nidar-logo,
-html[data-theme="senior"] .nidar-search-btn,
-html[data-theme="senior"] .nidar-theme-btn,
-html[data-theme="senior"] .nidar-menu-toggle {
-    color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-nav a:hover,
-html[data-theme="senior"] .nidar-logo:hover {
-    color: #ffff00;
-}
-
-html[data-theme="senior"] .nidar-search-btn,
-html[data-theme="senior"] .nidar-theme-btn,
-html[data-theme="senior"] .nidar-menu-toggle {
-    border-color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-search-btn:hover,
-html[data-theme="senior"] .nidar-theme-btn:hover,
-html[data-theme="senior"] .nidar-menu-toggle:hover {
-    background: #ffff00;
-    color: #000000;
-}
-
-html[data-theme="senior"] .nidar-search-panel {
-    border: 2px solid #ffffff;
-}
-
-html[data-theme="senior"] .nidar-search-panel input {
-    border: 2px solid #ffffff;
-    background: #000000;
-    color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-search-panel input::placeholder {
-    color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-scroll-top {
-    background: #ffff00;
-    color: #000000;
-    border: 2px solid #ffffff;
-}
-
-
-/* ---------- Accessibility ---------- */
-
-html[data-theme="senior"] a {
-    color: #ffff00;
-}
-
-html[data-theme="senior"] button,
-html[data-theme="senior"] input {
-    font-size: 1rem;
-}
-
-
-/* ---------- Senior Theme Footer Text ---------- */
-
-html[data-theme="senior"] footer p,
-html[data-theme="senior"] footer strong {
-    color: #ffffff;
-    font-weight: 700;
-}
-
-html[data-theme="senior"] footer a {
-    color: #ffffff;
-    font-weight: 700;
-    text-decoration: underline;
-}
-
-html[data-theme="senior"] footer a:hover {
-    color: #ffff00;
 }
 
 /* =========================================================
@@ -500,34 +387,6 @@ html[data-theme="senior"] footer a:hover {
     width: 230px;
     grid-template-columns: 1fr;
     gap: 4px;
-}
-
-/* ---------- Senior Theme ---------- */
-
-html[data-theme="senior"] .nidar-dropdown-btn,
-html[data-theme="senior"] .nidar-dropdown-menu a {
-    color: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-dropdown-btn:hover,
-html[data-theme="senior"] .nidar-nav-dropdown:hover > .nidar-dropdown-btn {
-    color: #ffff00;
-    background: #000000;
-}
-
-html[data-theme="senior"] .nidar-dropdown-menu {
-    background: #000000;
-    border: 2px solid #ffffff;
-    box-shadow: none;
-}
-
-html[data-theme="senior"] .nidar-dropdown-section strong {
-    color: #ffff00;
-}
-
-html[data-theme="senior"] .nidar-dropdown-menu a:hover {
-    color: #ffff00;
-    background: #000000;
 }
 
 /* ---------- Mobile Dropdown ---------- */
@@ -699,45 +558,6 @@ html[data-theme="senior"] .nidar-dropdown-menu a:hover {
     margin: 8px 0 0;
     color: var(--muted, #94a3b8);
     font-size: 0.8rem;
-}
-
-/* ---------- Senior Theme Footer ---------- */
-
-html[data-theme="senior"] .nidar-footer {
-    background: #000000;
-    border-top: 2px solid #ffffff;
-}
-
-html[data-theme="senior"] .nidar-footer-column h3,
-html[data-theme="senior"] .nidar-footer-column a,
-html[data-theme="senior"] .nidar-developed-label,
-html[data-theme="senior"] .nidar-developed-name,
-html[data-theme="senior"] .nidar-copyright {
-    color: #ffffff;
-    font-weight: 700;
-}
-
-html[data-theme="senior"] .nidar-footer-column a {
-    text-decoration: underline;
-}
-
-html[data-theme="senior"] .nidar-footer-column a:hover {
-    color: #ffff00;
-}
-
-html[data-theme="senior"] .nidar-footer-divider {
-    background: #ffffff;
-}
-
-html[data-theme="senior"] .nidar-social-icon {
-    color: #ffffff;
-    border: 2px solid #ffffff;
-}
-
-html[data-theme="senior"] .nidar-social-icon:hover {
-    color: #ffff00;
-    background: #000000;
-    border-color: #ffff00;
 }
 
 /* ---------- Mobile Footer ---------- */
@@ -950,27 +770,6 @@ html[data-theme="senior"] .nidar-social-icon:hover {
     }
 }
 
-html[data-theme="dark"] .nidar-tool-hero {
-    background: linear-gradient(135deg, rgba(30,58,138,.28), rgba(15,23,42,.96));
-}
-
-html[data-theme="dark"] .nidar-tool-section {
-    background: var(--card-bg, #111827);
-}
-
-html[data-theme="senior"] .nidar-tool-hero,
-html[data-theme="senior"] .nidar-tool-section,
-html[data-theme="senior"] .nidar-tool-help {
-    border: 2px solid #000;
-    box-shadow: none;
-}
-
-html[data-theme="senior"] .nidar-tool-hero,
-html[data-theme="senior"] .nidar-tool-section {
-    background: #fff;
-    color: #000;
-}
-
 
 /* =========================================================
    niDar Tools — Rainbow Brand Header
@@ -1118,39 +917,6 @@ html[data-theme="senior"] .nidar-tool-section {
     box-shadow: 0 0 14px rgba(138, 43, 226, 0.28);
 }
 
-/* Dark theme */
-html[data-theme="dark"] .nidar-header,
-body.dark-mode .nidar-header {
-    background: #080b12;
-    border-bottom-color: rgba(255, 255, 255, 0.10);
-    box-shadow: 0 4px 28px rgba(0, 0, 0, 0.35);
-}
-
-html[data-theme="dark"] .nidar-nav > a,
-html[data-theme="dark"] .nidar-dropdown-btn,
-body.dark-mode .nidar-nav > a,
-body.dark-mode .nidar-dropdown-btn {
-    color: #f3f6ff;
-}
-
-html[data-theme="dark"] .nidar-nav > a:hover,
-html[data-theme="dark"] .nidar-dropdown-btn:hover,
-body.dark-mode .nidar-nav > a:hover,
-body.dark-mode .nidar-dropdown-btn:hover {
-    color: #ffffff;
-}
-
-/* Senior theme — keep rainbow identity but improve readability */
-html[data-theme="senior"] .nidar-logo-text {
-    font-size: 32px;
-    font-weight: 900;
-}
-
-html[data-theme="senior"] .nidar-nav > a,
-html[data-theme="senior"] .nidar-dropdown-btn {
-    font-weight: 800;
-}
-
 /* Mobile */
 @media (max-width: 900px) {
     .nidar-navbar {
@@ -1258,48 +1024,6 @@ html[data-theme="senior"] .nidar-dropdown-btn {
     }
 }
 
-/* ===== Header theme fix: menu visible in all 3 themes ===== */
-html[data-theme="senior"] .nidar-header {
-    background: #000000;
-    border-bottom: 2px solid #ffffff;
-    box-shadow: none;
-}
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-header .nidar-nav > a,
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-header .nidar-dropdown-btn {
-    color: #172033;
-    opacity: 1;
-}
-html[data-theme="dark"] .nidar-header .nidar-nav > a,
-html[data-theme="dark"] .nidar-header .nidar-dropdown-btn {
-    color: #f3f6ff;
-    opacity: 1;
-}
-html[data-theme="senior"] .nidar-header .nidar-nav > a,
-html[data-theme="senior"] .nidar-header .nidar-dropdown-btn {
-    color: #ffffff;
-    opacity: 1;
-}
-
-/* ===== Footer links: readable in all 3 themes ===== */
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-footer-column a {
-    color: #334155;
-}
-html[data-theme="dark"] .nidar-footer-column a {
-    color: #cbd5e1;
-}
-html[data-theme="dark"] .nidar-footer-column a:hover {
-    color: #ffffff;
-}
-html[data-theme="dark"] .nidar-footer-column h3 {
-    color: #ffffff;
-}
-html[data-theme="senior"] .nidar-footer-column a {
-    color: #ffffff;
-}
-html[data-theme="senior"] .nidar-footer-column a:hover {
-    color: #ffff00;
-}
-
 /* ===== Mobile menu: open panel must be fully visible ===== */
 @media (max-width: 900px) {
     .nidar-header,
@@ -1328,12 +1052,6 @@ html[data-theme="senior"] .nidar-footer-column a:hover {
         box-shadow: none;
     }
 }
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav.is-open > a,
-html:not([data-theme="dark"]):not([data-theme="senior"]) .nidar-nav.is-open .nidar-dropdown-btn { color: #172033; }
-html[data-theme="dark"] .nidar-nav.is-open > a,
-html[data-theme="dark"] .nidar-nav.is-open .nidar-dropdown-btn { color: #f3f6ff; }
-html[data-theme="senior"] .nidar-nav.is-open > a,
-html[data-theme="senior"] .nidar-nav.is-open .nidar-dropdown-btn { color: #ffffff; }
 
 /* ===== Mobile nav: take its own full row (flex-basis beats width) ===== */
 @media (max-width: 900px) {

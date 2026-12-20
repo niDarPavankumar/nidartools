@@ -289,28 +289,6 @@
     }
 }
 
-/* ---------- SENIOR / HIGH CONTRAST ---------- */
-
-html[data-theme="senior"] .tool-card {
-    border-width: 2px;
-    box-shadow: none;
-}
-
-html[data-theme="senior"] .tab-buttons,
-html[data-theme="senior"] .drop-zone,
-html[data-theme="senior"] .file-list li,
-html[data-theme="senior"] .file-info,
-html[data-theme="senior"] .output-container {
-    border-width: 2px;
-}
-
-html[data-theme="senior"] .tab-btn.active,
-html[data-theme="senior"] .action-btn,
-html[data-theme="senior"] .download-btn {
-    color: #000000;
-    font-weight: 800;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .tab-btn,
     .drop-zone,

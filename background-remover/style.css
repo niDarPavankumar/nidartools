@@ -14,15 +14,6 @@
     --radius: 12px;
 }
 
-html[data-theme="dark"] {
-    --bg-color: #0b1118;
-    --card-bg: #172235;
-    --text-main: #f1f5f9;
-    --text-muted: #a5b4c3;
-    --border-color: rgba(148, 163, 184, 0.16);
-    --border-light: rgba(148, 163, 184, 0.10);
-}
-
 .background-remover-page {
     max-width: 1000px;
     margin: 20px auto 60px auto;
