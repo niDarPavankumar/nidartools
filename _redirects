@@ -40,6 +40,9 @@
 /content/qr-generator/ /qr-generator/ 301
 /content/word-counter/ /word-counter/ 301
 /content/word-to-pdf/ /word-to-pdf/ 301
+/pro-word-counter.html /pro-word-counter/ 301
+/pro-word-to-pdf.html /pro-word-to-pdf/ 301
+/pro-pdf-editor.html /pro-pdf-editor/ 301
 
 # Affiliate Credit Card Redirects (Cuelinks)
 /go/au-card https://linksredirect.com/?cid=341351&source=api&url=https%3A%2F%2Fcconboarding.au.bank.in%2Fauccself%2F 302
