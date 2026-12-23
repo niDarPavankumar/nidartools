@@ -526,6 +526,17 @@ footer {
     transform: translateY(-2px);
 }
 
+/* Trustpilot widget — fixed centered slot from first paint */
+.trustpilot-widget {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    margin: 24px auto 0;
+    box-sizing: border-box;
+}
+
 /* ---------- Footer Divider ---------- */
 
 .nidar-footer-divider {
@@ -572,12 +583,6 @@ footer {
     .nidar-footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 22px;
-    }
-
-    /* Vertical flow separation: Trustpilot sits 24px below
-       the social icons / footer grid on stacked layouts */
-    .trustpilot-widget {
-        margin-top: 24px;
     }
 }
 
