@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam Photo, Signature &amp; Thumb Impression Resizer | niDar Tools</title>
+  <meta name="description" content="Resize and compress exam photos, signatures, thumb impressions and declarations locally in your browser. Choose dimensions and file size for Indian exam forms.">
+  <link rel="canonical" href="https://nidartools.com/exam-photo-resizer/">
+  <link rel="icon" href="/assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/common.min.css?v=20261224">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="exam-tool">
+  <section class="hero">
+    <span class="eyebrow">📄 Free exam form image tool</span>
+    <h1>Exam Photo &amp; Signature Resizer</h1>
+    <p>Prepare a photo, signature, thumb impression or declaration for an online application. Your files stay on this device.</p>
+    <span class="privacy">🔒 Processed locally in your browser</span>
+  </section>
+  <section class="panel" aria-label="Image resizer">
+    <div class="preset-row">
+      <label for="preset">Exam preset</label>
+      <select id="preset">
+        <option value="custom">Custom</option><option value="ssc">SSC (CGL/CHSL/MTS/GD)</option><option value="upsc">UPSC</option>
+        <option value="bank">Banking (IBPS/SBI/RBI/LIC)</option><option value="railway">Railway (RRB)</option><option value="neet">NEET UG</option>
+        <option value="jee">JEE Main</option><option value="cuet">CUET</option><option value="ctet">CTET</option><option value="defence">Defence (NDA/CDS)</option>
+        <option value="mpsc">MPSC</option><option value="police">Police Bharti</option>
+      </select>
+      <p class="notice">Preset values are standard defaults only. Confirm exact dimensions and file limits in the latest official notification.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Image type">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-kind="photo">Photo</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="signature">Signature</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="thumb">Thumb Impression</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="declaration">Declaration</button>
+    </div>
+    <div class="controls">
+      <label class="drop" for="file"><span class="drop-icon">＋</span><strong id="filePrompt">Choose or drop your photo</strong><small>JPG, PNG or WebP · image is not uploaded</small><input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="fields">
+        <div><label for="width">Width (px)</label><input id="width" type="number" min="1" value="200"></div>
+        <div><label for="height">Height (px)</label><input id="height" type="number" min="1" value="230"></div>
+        <div><label for="minKb">Min size (KB)</label><input id="minKb" type="number" min="1" value="20"></div>
+        <div><label for="maxKb">Max size (KB)</label><input id="maxKb" type="number" min="1" value="50"></div>
+      </div>
+      <label class="toggle"><input id="stamp" type="checkbox"> Add Name &amp; Date on Photo</label>
+      <div class="stamp-fields" id="stampFields" hidden><label for="nameText">Name text</label><input id="nameText" type="text" placeholder="Your full name"><label for="dateText">Date text</label><input id="dateText" type="text" placeholder="DD/MM/YYYY"></div>
+      <p id="status" class="status" role="status">Choose an image to start.</p>
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="preview"><img id="preview" alt="Resized image preview"></div>
+      <div class="result-info"><strong id="resultTitle">Ready to download</strong><span id="resultDimensions"></span><span id="resultSize"></span><p id="sizeNote"></p><a id="download" class="download" download="exam-image.jpg">Download JPEG</a></div>
+    </div>
+  </section>
+  <section class="below"><h2>Prepare your exam application images</h2><p>Different recruiting bodies and individual notifications can set different pixel dimensions, file size limits, background requirements and naming rules. Select a preset as a starting point, then edit every value to match your form instructions. The resizer uses your browser’s Canvas and creates a JPEG on your device.</p>
+    <div class="cta"><strong>Checking eligibility too?</strong><a href="/age-calculator/">Use the age calculator →</a></div>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Are the preset sizes official requirements?</summary><p>No. They are editable standard defaults to help you get started. Always follow the latest official exam notification and upload portal validation.</p></details>
+    <details><summary>Does this tool upload or save my image?</summary><p>No. Image decoding, resizing and compression happen locally in your browser. The page does not send the selected image to a server.</p></details>
+    <details><summary>What if the result cannot fit the selected minimum and maximum?</summary><p>The tool targets the range by adjusting JPEG quality, then reports if the browser cannot reach the requested minimum. Very small dimensions or simple images may produce a file below the minimum.</p></details>
+    <details><summary>Can I use a scanned signature or thumb impression?</summary><p>Yes. Crop or photograph it clearly first, then choose the matching tab and set the dimensions and file limits required by your application.</p></details>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/common.js?v=20261224"></script><script src="script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the preset sizes official requirements?","acceptedAnswer":{"@type":"Answer","text":"No. They are editable standard defaults to help you get started. Always follow the latest official exam notification and upload portal validation."}},{"@type":"Question","name":"Does this tool upload or save my image?","acceptedAnswer":{"@type":"Answer","text":"No. Image decoding, resizing and compression happen locally in your browser. The page does not send the selected image to a server."}},{"@type":"Question","name":"What if the result cannot fit the selected minimum and maximum?","acceptedAnswer":{"@type":"Answer","text":"The tool targets the range by adjusting JPEG quality, then reports if the browser cannot reach the requested minimum."}},{"@type":"Question","name":"Can I use a scanned signature or thumb impression?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the matching tab and set dimensions and file limits required by your application."}}]}</script>
+</body></html>
