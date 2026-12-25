@@ -228,21 +228,21 @@ export async function onRequestGet(context) {
   score += canonical ? 5 : 0;
   checks.push({ id: "canonical", label: "Canonical URL", status: canonStatus, value: canonical || "Missing", suggestion: canonical ? "Canonical tag is set." : "Add <link rel='canonical'> to avoid duplicate content issues.", points: 5 });
 
-  let robotsStatus = "pass";
+  let metaRobotsStatus = "pass";
   let robotsSuggestion = "Meta robots allows indexing and following.";
   if (metaRobots) {
     if (/noindex/i.test(metaRobots)) {
-      robotsStatus = "fail";
+      metaRobotsStatus = "fail";
       robotsSuggestion = "Page has noindex — it will not appear in search results. Remove it if you want the page indexed.";
     } else if (/nofollow/i.test(metaRobots)) {
-      robotsStatus = "warn";
+      metaRobotsStatus = "warn";
       score += 5;
       robotsSuggestion = "Page has nofollow — links on this page won't be followed by crawlers.";
     }
   } else {
     score += 10;
   }
-  checks.push({ id: "robots", label: "Meta Robots", status: robotsStatus, value: metaRobots || "index, follow (default)", suggestion: robotsSuggestion, points: 10 });
+  checks.push({ id: "robots", label: "Meta Robots", status: metaRobotsStatus, value: metaRobots || "index, follow (default)", suggestion: robotsSuggestion, points: 10 });
 
   let httpsStatus = isHttps ? "pass" : "fail";
   score += isHttps ? 10 : 0;
