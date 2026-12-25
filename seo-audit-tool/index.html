@@ -29,31 +29,37 @@
       <h1>niDar SEO Audit Tool</h1>
       <p class="subtitle">Analyze any website's SEO health in seconds.</p>
 
-      <div class="hero-btns" style="display:flex;flex-wrap:wrap;gap:8px;">
-        <a href="#" class="hero-btns" id="auditByUrlTab">Audit by URL</a>
-        <a href="#" class="hero-btns" id="pasteHtmlTab">Paste HTML</a>
+      <div class="workspace-card seo-workspace-card">
+        <span class="section-kicker">SEO Audit</span>
+        <h2 style="text-align:center;margin:0 0 1rem;">Website SEO Audit</h2>
+
+        <!-- Pill / segmented tabs -->
+        <div class="seo-tabs">
+          <button class="seo-tab active" id="auditByUrlTab">Audit by URL</button>
+          <button class="seo-tab" id="pasteHtmlTab">Paste HTML</button>
+        </div>
+
+        <!-- Audit by URL Tab -->
+        <div id="urlTab" style="padding-top:2rem;">
+          <label class="seo-label" for="urlInput">Enter a URL to audit</label>
+          <input type="text" id="urlInput" class="seo-input" placeholder="https://example.com">
+          <button id="startAuditBtn" class="seo-btn-primary">Run Audit</button>
+          <div id="urlStatus" class="seo-status"></div>
+        </div>
+
+        <!-- Paste HTML Tab -->
+        <div id="htmlTab" style="padding-top:2rem;display:none;">
+          <label class="seo-label" for="htmlInput">Paste the HTML of the page you want to audit</label>
+          <textarea id="htmlInput" class="seo-textarea" rows="8" placeholder="Paste your HTML here..."></textarea>
+          <button id="runHtmlAuditBtn" class="seo-btn-primary">Run HTML Audit</button>
+          <div id="htmlStatus" class="seo-status"></div>
+        </div>
       </div>
 
-      <!-- Audit by URL Tab -->
-      <div id="urlTab" style="padding:2rem 0;">
-        <label class="search-box" style="width:100%;padding:0;margin-bottom:1rem;">Enter a URL to audit</label>
-        <input type="text" id="urlInput" class="search-box" placeholder="https://example.com" style="width:100%;padding:12px 16px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:1rem;font-size:1rem;">
-        <button id="startAuditBtn" class="hero-btns" style="width:100%;padding:12px;margin-top:0.5rem;">Run Audit</button>
-        <div id="urlStatus" style="margin-top:1rem;font-size:0.9rem;color:#64748b;"></div>
-      </div>
-
-      <!-- Paste HTML Tab -->
-      <div id="htmlTab" style="display:none;padding:2rem 0;">
-        <label class="search-box" style="width:100%;padding:0;margin-bottom:1rem;">Paste the HTML of the page you want to audit</label>
-        <textarea id="htmlInput" rows="8" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-family:system-ui, sans-serif;font-size:0.9rem;resize:vertical;min-height:200px;"></textarea>
-        <button id="runHtmlAuditBtn" class="hero-btns" style="width:100%;padding:12px;margin-top:0.5rem;">Run HTML Audit</button>
-        <div id="htmlStatus" style="margin-top:1rem;font-size:0.9rem;color:#64748b;"></div>
-      </div>
-
-      <div id="results" style="margin-top:2rem;display:none;"></div>
+      <!-- Results dashboard -->
+      <div id="results" class="seo-results-card" style="margin-top:2rem;display:none;"></div>
       <div id="loader" style="display:none;padding:2rem;text-align:center;">
         <span style="font-size:1.2rem;">Analyzing…</span>
-        <div class="loader" style="margin:auto auto 0;"></div>
       </div>
     </div>
   </main>

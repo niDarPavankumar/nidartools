@@ -1,4 +1,4 @@
-/* SEO Audit Tool – Light Theme (works with shared common.min.css) */
+/* SEO Audit Tool – Light Theme (compatible with shared common.min.css) */
 :root {
   --primary: #2e7d32;
   --text: #172033;
@@ -6,59 +6,78 @@
   --bg: #f8fafc;
   --card: #ffffff;
   --border: #e2e8f0;
+  --primary-hover: #2c6a2e;
 }
 
-/* Container reused from shared common.min.css */
-.container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+/* Centered white workspace card */
+.workspace-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
 
-/* Hero / header area */
-.hero { padding: 2rem 0; text-align: center; }
-.hero h1 { font-size: 2rem; color: var(--text); margin: 0 0 0.5rem; }
-.hero .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 2rem; }
-
-/* Tab-switch container */
-.seo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
-.seo-tabs a { display: inline-flex; padding: 0.75rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.95rem; text-decoration: none; }
-.seo-tabs a:hover { background: #e2e8f0; border-color: var(--primary); color: var(--primary); }
-
-/* Tab content panels */
-.seo-tab-panel { padding: 2rem 0; }
-.seo-tab-panel.hidden { display: none !important; }
+/* Tab-switch pills */
+.seo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 1.5rem;
+}
+.seo-tab {
+  display: inline-flex;
+  padding: 0.75rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.seo-tab.active,
+.seo-tab:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
 
 /* Form inputs */
 .seo-input { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; box-sizing: border-box; }
 .seo-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
-
 .seo-textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: system-ui, sans-serif; font-size: 0.9rem; resize: vertical; min-height: 200px; box-sizing: border-box; }
 .seo-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
+.seo-label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text); font-size: 0.95rem; }
 
 /* Primary button */
 .seo-btn-primary { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
-.seo-btn-primary:hover { background: #2c6a2e; }
+.seo-btn-primary:hover { background: var(--primary-hover); }
 
-/* Form label */
-.seo-label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text); font-size: 0.95rem; }
-
-/* Status messages */
-.seo-status { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
-
-/* Results panel */
+/* Results dashboard */
 #results { margin-top: 2rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; display: none; }
-#results h2 { margin: 0 0 1rem; color: var(--primary); }
+#results h2 { margin: 0 0 1rem; color: var(--primary); font-size: 1.2rem; }
 #results p { margin: 0.5rem 0; color: var(--muted); }
+#results .seo-score { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 1rem; }
+
+/* Critical issues list */
+#critical-issues { margin-top: 1rem; }
+#critical-issues li { margin-bottom: 0.5rem; padding: 0.5rem; background: #fef3c7; border-radius: 6px; color: #92400e; }
+#critical-issues li strong { color: #78350f; }
 
 /* Broken links */
 #broken-list { margin-top: 1rem; }
-#broken-list li { margin-bottom: 0.5rem; padding: 0.5rem; background: #fef3c7; border-radius: 6px; color: #92400e; }
-#broken-list a { color: #92400e; word-break: break-all; text-decoration: underline; }
+#broken-list li { margin-bottom: 0.5rem; padding: 0.5rem; background: #fef3c7; border-radius: 6px; color: #92400e; word-break: break-all; }
 
 /* Loader */
 #loader { display: none; padding: 2rem; text-align: center; }
 
-/* Print CSS */
+/* Print CSS – only show results, hide everything else */
 @media print {
   body * { visibility: hidden; }
-  #results, #loader { visibility: visible; }
-  #results { position: absolute; left: 0; top: 0; width: 100%; background: #fff; }
-  header, footer, #loader, [class*="tab"] { display: none !important; }
+  #results, #loader, #critical-issues, #broken-list { visibility: visible; }
+  #results { position: absolute; left: 0; top: 0; width: 100%; padding: 0; background: #fff; }
+  header, footer, .seo-tabs, .seo-btn-primary { display: none !important; }
 }
