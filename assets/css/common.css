@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
 /* niDar Tools - Common UI Styles */
 
 :root {
@@ -902,31 +904,8 @@ footer {
 
 .nidar-header-actions button:hover {
     border-color: transparent;
-    box-shadow:
-        0 0 0 2px rgba(255, 45, 178, 0.18),
-        0 0 18px rgba(20, 121, 255, 0.18);
+    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.12), 0 8px 18px rgba(15, 23, 42, 0.08);
     transform: translateY(-1px);
-}
-
-/* Full-width rainbow separator */
-.nidar-header::after {
-    content: "";
-    display: block;
-    height: 4px;
-    margin: 0 28px;
-    border-radius: 999px 999px 0 0;
-    background: linear-gradient(
-        90deg,
-        #ff4fd8 0%,
-        #8a2be2 16%,
-        #1769ff 32%,
-        #00d9ff 48%,
-        #00df75 64%,
-        #dfff00 76%,
-        #ffb300 88%,
-        #ff3030 100%
-    );
-    box-shadow: 0 0 14px rgba(138, 43, 226, 0.28);
 }
 
 /* Mobile */
@@ -949,9 +928,6 @@ footer {
         font-size: 25px;
     }
 
-    .nidar-header::after {
-        margin: 0 18px;
-    }
 }
 
 @media (max-width: 560px) {
@@ -970,10 +946,6 @@ footer {
         letter-spacing: -0.7px;
     }
 
-    .nidar-header::after {
-        height: 3px;
-        margin: 0 12px;
-    }
 }
 
 
@@ -1355,4 +1327,129 @@ html, body {
 @media (max-width: 900px) {
     #site-header .nidar-dropdown-menu,
     #site-header .nidar-more-dropdown .nidar-dropdown-menu { width: 100%; grid-template-columns: 1fr; }
+}
+
+
+/* Pro light theme: typography, ambient canvas, controls and shared header */
+:root {
+    --nt-bg: #F8FAFC;
+    --nt-surface: #FFFFFF;
+    --nt-primary: #00B894;
+    --nt-primary-hover: #00997A;
+    --nt-heading: #0F172A;
+    --nt-text: #475569;
+    --nt-muted: #64748B;
+    --nt-border: #E2E8F0;
+    --nt-radius: 12px;
+    --nt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+    color: var(--nt-heading) !important;
+    background-color: var(--nt-bg) !important;
+    background-image:
+        radial-gradient(ellipse at 12% 4%, rgba(0, 184, 148, .055), transparent 32%),
+        radial-gradient(ellipse at 88% 10%, rgba(56, 189, 248, .045), transparent 30%),
+        linear-gradient(180deg, #F8FAFC 0%, #F8FAFC 100%) !important;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.tool-title, .nidar-logo-text {
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.workspace-card {
+    border: 1px solid var(--nt-border);
+    border-radius: var(--nt-radius);
+    background: rgba(255, 255, 255, .82);
+}
+
+.segmented-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.segmented-tab {
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--nt-border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.88);
+    color: var(--nt-text);
+    font: 600 .875rem Inter, ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    transition: color .25s var(--nt-ease), background .25s var(--nt-ease), border-color .25s var(--nt-ease), box-shadow .25s var(--nt-ease), transform .25s var(--nt-ease);
+}
+.segmented-tab:hover { border-color: rgba(0,184,148,.48); color: #087F68; transform: translateY(-1px); }
+.segmented-tab:active { transform: translateY(0) scale(.98); }
+.segmented-tab.active { border-color: rgba(0,184,148,.42); background: #ECFDF5; color: #047857; box-shadow: 0 3px 10px rgba(0,184,148,.08); }
+
+.nt-btn-primary, .card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid rgba(0,153,122,.25);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,.24), transparent 45%), #00B894;
+    color: #fff;
+    font: 600 .875rem Inter, ui-sans-serif, system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,184,148,.16), inset 0 1px 0 rgba(255,255,255,.42);
+    transition: background .25s var(--nt-ease), box-shadow .25s var(--nt-ease), transform .25s var(--nt-ease), border-color .25s var(--nt-ease);
+}
+.nt-btn-primary:hover, .card-cta:hover { background-color: var(--nt-primary-hover); box-shadow: 0 7px 18px rgba(0,184,148,.23), inset 0 1px 0 rgba(255,255,255,.4); transform: translateY(-1px); }
+.nt-btn-primary:active, .card-cta:active { transform: translateY(0) scale(.98); }
+
+.nt-input {
+    min-height: 44px;
+    border: 1px solid var(--nt-border);
+    border-radius: var(--nt-radius);
+    background: rgba(255,255,255,.9);
+    color: var(--nt-heading);
+    font: inherit;
+}
+.nt-input:focus-visible { outline: 0; border-color: var(--nt-primary); box-shadow: 0 0 0 4px rgba(0,184,148,.13); }
+
+.nt-badge-new, .nt-badge-pro {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font: 700 .64rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .045em;
+    white-space: nowrap;
+}
+.nt-badge-new { background: #ECFDF5; color: #047857; }
+.nt-badge-pro { background: #EEF2FF; color: #4338CA; }
+.nt-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--nt-muted); font-size: .875rem; }
+.nt-breadcrumb a { color: var(--nt-text); text-decoration: none; }
+.nt-breadcrumb a:hover { color: var(--nt-primary-hover); }
+
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, .82);
+    border-bottom: 1px solid #E2E8F0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+#site-header .nidar-header { position: relative; background: transparent; border: 0; box-shadow: none; }
+#site-header .nidar-header::after { display: none; content: none; }
+#site-header .nidar-logo-text { background: none; color: var(--nt-heading); -webkit-text-fill-color: currentColor; }
+#site-header .nidar-nav > a::after, #site-header .nidar-dropdown-btn::after { display: none; }
+#site-header .nidar-nav > a, #site-header .nidar-dropdown-btn { color: var(--nt-text); }
+#site-header .nidar-nav > a:hover, #site-header .nidar-dropdown-btn:hover { color: var(--nt-primary-hover); }
+#site-header .nidar-dropdown-menu { width: min(1040px, calc(100vw - 32px)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#site-header .nidar-dropdown-menu a { color: var(--nt-text); }
+#site-header .nidar-dropdown-section strong { color: var(--nt-heading); }
+
+@media (max-width: 900px) {
+    #site-header .nidar-dropdown-menu, #site-header .nidar-more-dropdown .nidar-dropdown-menu { width: 100%; grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

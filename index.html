@@ -65,7 +65,7 @@
     </script>
     
     <!-- Using inline premium CSS to avoid old style.css errors and enforce NamoCrux theme -->
-    <link rel="stylesheet" href="/assets/css/common.min.css?v=20261224" data-nidar-common-css="true">
+    <link rel="stylesheet" href="/assets/css/common.min.css?v=20261226" data-nidar-common-css="true">
     <style>
         :root { --home-max: 1240px; }
         body { background: var(--nt-bg); color: var(--nt-heading); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -98,12 +98,13 @@
         .nidar-filter-btn.active { border-color: var(--nt-primary); background: #eafaf6; color: #087f68; }
         .nidar-tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
         .nidar-tool-card { min-height: 218px; display: flex; flex-direction: column; align-items: flex-start; padding: 18px; position: relative; overflow: hidden; border: 1px solid var(--nt-border); border-radius: 15px; background: #fff; color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-        .nidar-tool-card[hidden] { display: none; }
+        .nidar-tool-card[hidden], .featured-tool[hidden] { display: none; }
+        .nidar-tool-card.nt-filter-enter, .featured-tool.nt-filter-enter { animation: nt-fade-up .38s cubic-bezier(.22,1,.36,1) backwards; }
         .nidar-tool-card:hover { transform: translateY(-3px); border-color: #b7eadd; box-shadow: 0 12px 24px rgba(15,23,42,.075); }
         .nidar-tool-card .nidar-tool-icon { margin-bottom: 14px; }
         .nidar-tool-card-content h3 { margin: 0 0 6px; color: var(--nt-heading); font-size: .98rem; line-height: 1.35; font-weight: 750; }
         .nidar-tool-card-content p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; color: var(--nt-muted); font-size: .83rem; line-height: 1.5; }
-        .nidar-tool-card-content { width: 100%; }
+        .nidar-tool-card-content { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
         .badge-new, .badge-pro { position: absolute; top: 12px; right: 12px; padding: 4px 7px; border-radius: 6px; font-size: .61rem; font-weight: 850; letter-spacing: .04em; }
         .badge-new { background: #eafaf6; color: #087f68; }
         .badge-pro { background: #fff4dd; color: #9a5b00; }
@@ -118,6 +119,79 @@
         @media (max-width: 680px) { .namocrux-hero { padding-top: 38px; } .featured-row { grid-template-columns: 1fr; } .featured-tool { min-height: 94px; } .nidar-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .nidar-tool-card { min-height: 205px; padding: 14px; } .steps-grid { grid-template-columns: 1fr; } }
         @media (max-width: 380px) { .nidar-tools-grid { grid-template-columns: 1fr; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+        :root { --home-max: 1240px; }
+        body { background: var(--nt-bg); color: var(--nt-heading); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        .namocrux-hero { position: relative; isolation: isolate; overflow: hidden; max-width: var(--home-max); margin: 0 auto; padding: 58px 22px 40px; text-align: center; }
+        .namocrux-hero::before, .namocrux-hero::after { content: ""; position: absolute; z-index: -1; width: 330px; height: 250px; border-radius: 50%; filter: blur(38px); pointer-events: none; animation: nt-orb-drift 22s ease-in-out infinite alternate; }
+        .namocrux-hero::before { top: -100px; left: 4%; background: radial-gradient(ellipse, rgba(0,184,148,.12), transparent 68%); }
+        .namocrux-hero::after { top: -80px; right: 3%; background: radial-gradient(ellipse, rgba(56,189,248,.11), transparent 68%); animation-delay: -9s; }
+        .namocrux-hero > * { position: relative; z-index: 1; animation: nt-fade-up .65s cubic-bezier(.22,1,.36,1) backwards; }
+        .namocrux-hero > :nth-child(2) { animation-delay: .07s; }
+        .namocrux-hero > :nth-child(3) { animation-delay: .13s; }
+        .namocrux-hero > :nth-child(4) { animation-delay: .19s; }
+        .namocrux-hero > :nth-child(5) { animation-delay: .24s; }
+        .namocrux-badge { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid rgba(0,184,148,.18); border-radius: 999px; background: rgba(236,253,245,.88); color: #047857; font-size: .76rem; font-weight: 700; margin-bottom: 14px; }
+        .tool-title { margin: 0; color: var(--nt-heading); font-size: clamp(2.35rem, 6vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 800; }
+        .tool-title span { color: var(--nt-primary); }
+        .tool-subtitle { margin: 13px auto 24px; color: var(--nt-text); font-size: 1.04rem; }
+        .home-search { display: block; width: min(100%, 680px); margin: 0 auto; position: relative; }
+        .home-search input { width: 100%; min-height: 60px; padding: 0 90px 0 52px; border: 1px solid rgba(226,232,240,.95); border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 30px -12px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.96); color: var(--nt-heading); font: 500 1rem Inter, ui-sans-serif, system-ui, sans-serif; outline: none; transition: border-color .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1), transform .25s cubic-bezier(.22,1,.36,1); }
+        .home-search input::placeholder { color: #94A3B8; }
+        .home-search input:focus { border-color: rgba(0,184,148,.72); box-shadow: 0 0 0 4px rgba(0,184,148,.13), 0 16px 34px -12px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.96); }
+        .home-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); display: flex; color: var(--nt-muted); pointer-events: none; }
+        .home-search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 5px 8px; border: 1px solid var(--nt-border); border-radius: 8px; background: rgba(248,250,252,.9); color: var(--nt-muted); font: 600 .7rem Inter, ui-sans-serif, system-ui, sans-serif; }
+        .hero-actions { margin-top: 18px; display: flex; justify-content: center; }
+        .secondary-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; color: var(--nt-text); border: 1px solid var(--nt-border); border-radius: 12px; padding: 9px 15px; text-decoration: none; font: 600 .875rem Inter, ui-sans-serif, system-ui, sans-serif; background: rgba(255,255,255,.85); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
+        .secondary-btn:hover { transform: translateY(-1px); border-color: rgba(0,184,148,.45); box-shadow: 0 7px 18px rgba(15,23,42,.07); }
+        .workspace-card { max-width: var(--home-max); margin: 0 auto 56px; padding: clamp(18px, 3vw, 30px); border: 1px solid rgba(226,232,240,.85); border-radius: 22px; background: rgba(255,255,255,.68); box-shadow: 0 18px 50px -28px rgba(15,23,42,.14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .section-kicker { display: block; margin-bottom: 6px; color: var(--nt-primary-hover); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-align: center; }
+        .workspace-card h2 { margin: 0 0 7px; color: var(--nt-heading); text-align: center; font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.04em; }
+        .workspace-card > p { margin: 0 0 24px; text-align: center; color: var(--nt-muted); }
+        .featured-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 26px; }
+        .featured-tool { min-height: 126px; display: flex; align-items: center; gap: 13px; padding: 18px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.92); border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); box-shadow: 0 8px 24px -8px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.95); color: inherit; text-decoration: none; transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1); }
+        .featured-tool:hover { transform: translateY(-5px); border-color: rgba(0,184,148,.55); box-shadow: 0 18px 36px -12px rgba(15,23,42,.16), 0 0 0 1px rgba(0,184,148,.12), inset 0 1px 0 rgba(255,255,255,.98); }
+        .featured-tool h3 { margin: 0 0 4px; color: var(--nt-heading); font-size: .98rem; font-weight: 700; }
+        .featured-tool p { margin: 0; color: var(--nt-muted); font-size: .82rem; line-height: 1.45; }
+        .featured-icon, .nidar-tool-icon { width: 44px; height: 44px; flex: 0 0 44px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,184,148,.08); border-radius: 13px; background: linear-gradient(145deg, #F0FDFA, #ECFDF5); color: #079879; }
+        .featured-icon svg, .nidar-tool-icon svg { display: block; transition: transform .25s cubic-bezier(.22,1,.36,1); }
+        .featured-tool:hover .featured-icon svg, .nidar-tool-card:hover .nidar-tool-icon svg { transform: scale(1.08); }
+        .featured-tool .nt-badge-new, .featured-tool .nt-badge-pro { position: absolute; top: 10px; right: 10px; }
+        .nidar-tool-filters { justify-content: center; margin-bottom: 22px; }
+        .nidar-filter-btn { min-height: 40px; padding: 9px 15px; border-radius: 12px; background: rgba(255,255,255,.82); font: 600 .85rem Inter, ui-sans-serif, system-ui, sans-serif; transition: all .25s cubic-bezier(.22,1,.36,1); }
+        .nidar-filter-btn:hover { border-color: rgba(0,184,148,.48); background: #fff; color: #047857; transform: translateY(-1px); }
+        .nidar-filter-btn:active { transform: scale(.98); }
+        .nidar-filter-btn.active { border-color: rgba(0,184,148,.38); background: #ECFDF5; color: #047857; box-shadow: 0 4px 12px rgba(0,184,148,.09), inset 0 1px 0 rgba(255,255,255,.9); }
+        .nidar-tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .nidar-tool-card { min-height: 230px; display: flex; flex-direction: column; align-items: flex-start; padding: 18px; position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px -8px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.95); color: inherit; text-decoration: none; transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1); animation: nt-fade-up .62s cubic-bezier(.22,1,.36,1) backwards; }
+        .nidar-tool-card::before { content: ""; position: absolute; z-index: -1; inset: -40% auto -40% -75%; width: 46%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), transparent); opacity: 0; transition: left .6s cubic-bezier(.22,1,.36,1), opacity .25s ease; pointer-events: none; }
+        .nidar-tool-card:hover { transform: translateY(-5px); border-color: rgba(0,184,148,.62); box-shadow: 0 20px 38px -14px rgba(15,23,42,.2), 0 0 0 1px rgba(0,184,148,.12), inset 0 1px 0 rgba(255,255,255,.98); }
+        .nidar-tool-card:hover::before { left: 135%; opacity: .7; }
+        .nidar-tool-card[hidden] { display: none; }
+        .nidar-tool-card.nt-filter-enter { animation: nt-fade-up .38s cubic-bezier(.22,1,.36,1) backwards; }
+        .nidar-tool-card .nidar-tool-icon { margin: 0 0 15px; }
+        .nidar-tool-card-content { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+        .nidar-tool-card-content h3 { margin: 0 0 7px; color: var(--nt-heading); font: 700 .98rem/1.35 "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.025em; }
+        .nidar-tool-card-content p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; color: var(--nt-muted); font: 400 .83rem/1.55 Inter, ui-sans-serif, system-ui, sans-serif; }
+        .card-cta { min-height: 36px; margin-top: auto; padding: 8px 12px; border-radius: 11px; font-size: .78rem; }
+        .badge-new, .badge-pro { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 8px; border-radius: 999px; font-size: .62rem; font-weight: 700; letter-spacing: .04em; }
+        .badge-new { background: #ECFDF5; color: #047857; }
+        .badge-pro { background: #EEF2FF; color: #4338CA; }
+        .featured-tool .nt-badge-new, .featured-tool .nt-badge-pro { font-size: .62rem; }
+        .nidar-tool-card:nth-child(4n + 2) { animation-delay: .05s; }
+        .nidar-tool-card:nth-child(4n + 3) { animation-delay: .1s; }
+        .nidar-tool-card:nth-child(4n) { animation-delay: .15s; }
+        .how-it-works { max-width: 1060px; margin: 0 auto 60px; padding: 0 20px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+        .step-card { padding: 22px; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: rgba(255,255,255,.84); box-shadow: 0 8px 24px -10px rgba(15,23,42,.1), inset 0 1px 0 rgba(255,255,255,.95); backdrop-filter: blur(10px); }
+        .step-icon { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border-radius: 12px; background: #ECFDF5; }
+        .step-card h3 { color: var(--nt-heading); margin: 0 0 6px; }
+        .step-card p { color: var(--nt-muted); margin: 0; font-size: .9rem; }
+        #site-footer { min-height: 420px; }
+        @keyframes nt-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes nt-orb-drift { from { transform: translate3d(-8px, 0, 0) scale(.96); } to { transform: translate3d(10px, 10px, 0) scale(1.04); } }
+        @media (max-width: 900px) { .nidar-tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .featured-row { gap: 10px; } .featured-tool { padding: 15px; } }
+        @media (max-width: 640px) { .namocrux-hero { padding: 42px 18px 30px; } .featured-row, .nidar-tools-grid { grid-template-columns: 1fr; } .featured-tool { min-height: 98px; } .nidar-tool-card { min-height: 210px; padding: 18px; } .home-search kbd { display: none; } .home-search input { padding-right: 18px; } .steps-grid { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .namocrux-hero::before, .namocrux-hero::after, .namocrux-hero > *, .nidar-tool-card { animation: none !important; } }
     </style>
 </head>
 
@@ -130,7 +204,7 @@
             <h1 class="tool-title">Make everyday work <span>simpler.</span></h1>
             <p class="tool-subtitle">Fast, private tools for images, documents, calculations and more.</p>
             <label class="home-search" for="homeToolSearch">
-                <span class="home-search-icon" aria-hidden="true">⌕</span>
+                <span class="home-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
                 <input id="homeToolSearch" class="nt-input" type="search" placeholder="Search free tools..." autocomplete="off" aria-label="Search free tools">
                 <kbd>Ctrl + K</kbd>
             </label>
@@ -143,9 +217,9 @@
             <p>Fast, simple and easy-to-use online tools designed for everyday work.</p>
 
             <div class="featured-row" aria-label="Featured tools">
-                <a class="featured-tool" href="/seo-audit-tool/"><span class="nt-badge-new">NEW</span><span class="featured-icon">🔎</span><span><h3>SEO Audit Tool</h3><p>Find practical ways to improve your site's SEO.</p></span></a>
-                <a class="featured-tool" href="/exam-photo-resizer/"><span class="nt-badge-new">NEW</span><span class="featured-icon">📸</span><span><h3>Exam Photo Resizer</h3><p>Prepare photos and signatures to exact specs.</p></span></a>
-                <a class="featured-tool" href="/pro-pdf-editor/"><span class="nt-badge-pro">PRO</span><span class="featured-icon">📝</span><span><h3>Pro PDF Editor</h3><p>Edit, sign and annotate PDFs in your browser.</p></span></a>
+                <a class="featured-tool" data-category="developer-seo" href="/seo-audit-tool/"><span class="nt-badge-new">NEW</span><span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></span><span><h3>SEO Audit Tool</h3><p>Find practical ways to improve your site's SEO.</p></span></a>
+                <a class="featured-tool" data-category="image" href="/exam-photo-resizer/"><span class="nt-badge-new">NEW</span><span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 20"/></svg></span><span><h3>Exam Photo Resizer</h3><p>Prepare photos and signatures to exact specs.</p></span></a>
+                <a class="featured-tool" data-category="pdf-text" href="/pro-pdf-editor/"><span class="nt-badge-pro">PRO</span><span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 16l2-2 2 2 4-4"/></svg></span><span><h3>Pro PDF Editor</h3><p>Edit, sign and annotate PDFs in your browser.</p></span></a>
             </div>
 
             <div class="nidar-tool-filters segmented-tabs" aria-label="Tool categories">
@@ -160,241 +234,215 @@
             <div class="nidar-tools-grid">
                 
                 <!-- NEW PRO PDF EDITOR -->
-                <a href="/pro-pdf-editor/" class="nidar-tool-card" data-category="pdf-text">
-                    <span class="badge-pro nt-badge-pro">PRO</span>
-                    <div class="nidar-tool-icon">📝</div>
-                    <div class="nidar-tool-card-content">
-                        <h3>Pro PDF Editor</h3>
-                        <p>Advanced browser-based PDF editor. Add text, signatures, and annotate.</p>
-                    </div>
-                </a>
 
                 <a href="/image-watermark/" class="nidar-tool-card" data-category="image">
                     <span class="badge-new nt-badge-new">NEW</span>
-                    <div class="nidar-tool-icon">©️</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Pro Image Watermark</h3>
-                        <p>Protect photos instantly by adding custom text watermarks securely.</p>
+                        <p>Protect photos instantly by adding custom text watermarks securely.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/namocrux/" class="nidar-tool-card" data-category="ai-career">
-                    <div class="nidar-tool-icon">🤖</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>NamoCrux</h3>
-                        <p>AI Name Generator for unique, meaningful names for businesses and startups.</p>
-                    </div>
-                </a>
-
-                <a href="/exam-photo-resizer/" class="nidar-tool-card" data-category="image">
-                    <span class="badge-new nt-badge-new">NEW</span>
-                    <div class="nidar-tool-icon">📸</div>
-                    <div class="nidar-tool-card-content">
-                        <h3>Exam Photo Resizer</h3>
-                        <p>Resize and compress exam photos, signatures, thumb impressions and declarations.</p>
+                        <p>AI Name Generator for unique, meaningful names for businesses and startups.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/image-resizer/" class="nidar-tool-card" data-category="image">
-                    <div class="nidar-tool-icon">🖼️</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8m-3-3 3 3-3 3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Image Resizer</h3>
-                        <p>Resize images to your exact dimensions quickly and easily.</p>
+                        <p>Resize images to your exact dimensions quickly and easily.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/compound-interest-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">📈</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Compound Interest & FIRE</h3>
-                        <p>Calculate investment growth and plan early financial independence.</p>
+                        <p>Calculate investment growth and plan early financial independence.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/image-converter/" class="nidar-tool-card" data-category="image">
-                    <div class="nidar-tool-icon">🔄</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Image Format Converter</h3>
-                        <p>Convert images between JPG, PNG and WebP formats instantly.</p>
+                        <p>Convert images between JPG, PNG and WebP formats instantly.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/image-to-pdf/" class="nidar-tool-card" data-category="pdf-text">
-                    <div class="nidar-tool-icon">📄</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Image to PDF</h3>
-                        <p>Combine one or more images into a single, clean PDF file.</p>
+                        <p>Combine one or more images into a single, clean PDF file.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/age-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">🎂</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Age Calculator</h3>
-                        <p>Calculate your exact age in years, months and days accurately.</p>
+                        <p>Calculate your exact age in years, months and days accurately.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/qr-generator/" class="nidar-tool-card" data-category="developer-seo">
-                    <div class="nidar-tool-icon">🔳</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 5h4v-4"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>QR Code Generator</h3>
-                        <p>Create clean QR codes for text, links and useful information.</p>
+                        <p>Create clean QR codes for text, links and useful information.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/pro-word-counter/" class="nidar-tool-card" data-category="pdf-text">
                     <span class="badge-pro nt-badge-pro">PRO & FREE</span>
-                    <div class="nidar-tool-icon">📝</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M19 15v6m-3-3h6"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Pro Word Counter</h3>
-                        <p>Advanced SEO keyword density & stats. 100% Free forever!</p>
+                        <p>Advanced SEO keyword density & stats. 100% Free forever!</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/pro-word-to-pdf/" class="nidar-tool-card" data-category="pdf-text">
                     <span class="badge-pro nt-badge-pro">PRO & FREE</span>
-                    <div class="nidar-tool-icon">📑</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Pro Word to PDF</h3>
-                        <p>Instant client-side DOCX to PDF conversion. 100% Free & Secure!</p>
+                        <p>Instant client-side DOCX to PDF conversion. 100% Free & Secure!</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
                 
                 <a href="/image-compressor/" class="nidar-tool-card" data-category="image">
-                    <div class="nidar-tool-icon">📦</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3m-4-7-2 8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Image Compressor</h3>
-                        <p>Reduce image file size while maintaining excellent quality.</p>
+                        <p>Reduce image file size while maintaining excellent quality.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/pdf-merger-splitter/" class="nidar-tool-card" data-category="pdf-text">
-                    <div class="nidar-tool-icon">📚</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M8 12h8m-3-3 3 3-3 3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>PDF Merger & Splitter</h3>
-                        <p>Merge multiple PDF files or split PDF pages effortlessly.</p>
-                    </div>
-                </a>
-
-                <a href="/seo-audit-tool/" class="nidar-tool-card" data-category="developer-seo">
-                    <span class="badge-new nt-badge-new">NEW</span>
-                    <div class="nidar-tool-icon">🔍</div>
-                    <div class="nidar-tool-card-content">
-                        <h3>SEO Audit Tool</h3>
-                        <p>Analyze any website's SEO health, detect issues, and export a report.</p>
+                        <p>Merge multiple PDF files or split PDF pages effortlessly.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/emi-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">💰</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>EMI Calculator</h3>
-                        <p>Calculate loan EMI, interest and repayment schedules clearly.</p>
+                        <p>Calculate loan EMI, interest and repayment schedules clearly.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/ats-checker/" class="nidar-tool-card" data-category="ai-career">
-                    <div class="nidar-tool-icon">📋</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13l2 2 4-4M8 18h8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>ATS Resume Checker</h3>
-                        <p>Check how well your resume matches a job description and ATS filters.</p>
+                        <p>Check how well your resume matches a job description and ATS filters.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/background-remover/" class="nidar-tool-card" data-category="image">
-                    <div class="nidar-tool-icon">🪄</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m3 12 5-5 4 4 3-3 6 6M8 21l4-10"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Background Remover</h3>
-                        <p>Remove image backgrounds quickly, right in your browser.</p>
+                        <p>Remove image backgrounds quickly, right in your browser.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/base64-encoder-decoder/" class="nidar-tool-card" data-category="developer-seo">
-                    <div class="nidar-tool-icon">🔐</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Base64 Encoder / Decoder</h3>
-                        <p>Encode and decode Base64 text and data instantly.</p>
+                        <p>Encode and decode Base64 text and data instantly.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/construction-cost-estimator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">🏗️</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8M3 10h18"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Construction Cost Estimator</h3>
-                        <p>Estimate building and construction costs with clear breakdowns.</p>
+                        <p>Estimate building and construction costs with clear breakdowns.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/gst-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">🧾</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h8"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>GST Calculator</h3>
-                        <p>Add or remove GST and see the exact tax amount.</p>
+                        <p>Add or remove GST and see the exact tax amount.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/icon-kit-generator/" class="nidar-tool-card" data-category="image">
-                    <div class="nidar-tool-icon">🎯</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="m5 5 14 14M19 5 5 19"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Icon Kit & Favicon Generator</h3>
-                        <p>Generate favicons and app icon sets from one image.</p>
+                        <p>Generate favicons and app icon sets from one image.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/json-formatter/" class="nidar-tool-card" data-category="developer-seo">
-                    <div class="nidar-tool-icon">🧩</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a2 2 0 0 1-2 2h-2"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>JSON Formatter</h3>
-                        <p>Format, validate and minify JSON easily.</p>
+                        <p>Format, validate and minify JSON easily.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/mortgage-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">🏠</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Mortgage Calculator</h3>
-                        <p>Estimate monthly home loan payments and total interest.</p>
+                        <p>Estimate monthly home loan payments and total interest.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/password-generator/" class="nidar-tool-card" data-category="developer-seo">
-                    <div class="nidar-tool-icon">🔑</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2 2 2-2 2 2 2-3 3-2-2-2 2"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Password Generator</h3>
-                        <p>Create strong, random passwords securely.</p>
+                        <p>Create strong, random passwords securely.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/pdf-to-word/" class="nidar-tool-card" data-category="pdf-text">
-                    <div class="nidar-tool-icon">📝</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h4"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>PDF to Word</h3>
-                        <p>Convert PDF files into editable Word documents.</p>
+                        <p>Convert PDF files into editable Word documents.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/percentage-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">➗</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M19 5 5 19"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Percentage Calculator</h3>
-                        <p>Work out percentages, increases and discounts quickly.</p>
+                        <p>Work out percentages, increases and discounts quickly.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/sip-calculator/" class="nidar-tool-card" data-category="calculators">
-                    <div class="nidar-tool-icon">📊</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>SIP Calculator</h3>
-                        <p>Estimate returns on monthly SIP investments.</p>
+                        <p>Estimate returns on monthly SIP investments.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
                 <a href="/unit-converter/" class="nidar-tool-card" data-category="developer-seo">
-                    <div class="nidar-tool-icon">📏</div>
+                    <div class="nidar-tool-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16M7 4l-3 3 3 3M17 14l3 3-3 3"/></svg></div>
                     <div class="nidar-tool-card-content">
                         <h3>Unit Converter</h3>
-                        <p>Convert length, weight, temperature and more.</p>
+                        <p>Convert length, weight, temperature and more.</p><span class="card-cta">Open tool <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
             </div>
