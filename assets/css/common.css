@@ -1156,18 +1156,14 @@ html, body {
     font-weight: 700 !important;
 }
 
-/* =========================================================
-   CLS FIX — Reserve space for JS-injected header & footer
-   (placeholders are empty until common.js fetches content;
-    min-height keeps layout stable while components load)
-   ========================================================= */
+/* Keep the injected header footprint stable while allowing the footer to size naturally. */
 
 #site-header {
     min-height: 80px; /* navbar min-height 76px + rainbow bar 4px */
 }
 
 #site-footer {
-    min-height: 420px; /* close to natural desktop footer height */
+    min-height: 0;
 }
 
 @media (max-width: 900px) {
@@ -1176,17 +1172,6 @@ html, body {
     }
 }
 
-@media (max-width: 800px) {
-    #site-footer {
-        min-height: 560px; /* 2-column footer grid */
-    }
-}
-
-@media (max-width: 480px) {
-    #site-footer {
-        min-height: 800px; /* 1-column footer grid */
-    }
-}
 
 /* =========================================================
    SMOOTH OPEN — lightweight fade-in for injected components
@@ -1452,4 +1437,70 @@ h1, h2, h3, h4, h5, h6,
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Shared header contrast and natural sticky-footer page layout */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > #site-header { flex: 0 0 auto; }
+body > main { flex: 1 0 auto; min-width: 0; }
+body > #site-footer { flex: 0 0 auto; min-height: 0 !important; }
+
+#site-header .nidar-header,
+#site-header .nidar-navbar,
+#site-header .nidar-nav,
+#site-header .nidar-nav-dropdown,
+#site-header .nidar-header-actions {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#site-header .nidar-nav a,
+#site-header .nidar-nav a:visited,
+#site-header .nidar-nav .nidar-dropdown-btn,
+#site-header .nidar-nav .nidar-dropdown-menu a,
+#site-header .nidar-logo,
+#site-header .nidar-logo:visited {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#site-header .nidar-logo .nidar-logo-text {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+#site-header .nidar-nav a:hover,
+#site-header .nidar-nav a:focus-visible,
+#site-header .nidar-nav .nidar-dropdown-btn:hover,
+#site-header .nidar-nav .nidar-dropdown-btn:focus-visible,
+#site-header .nidar-nav .nidar-dropdown-menu a:hover,
+#site-header .nidar-logo:hover {
+    color: #00B894 !important;
+    -webkit-text-fill-color: #00B894 !important;
+}
+
+#site-header .nidar-dropdown-menu { z-index: 10001; }
+#site-header .nidar-dropdown-section strong { color: #0F172A !important; }
+#site-header .nidar-search-panel { color: #0F172A; }
+#site-header .nidar-search-panel label { color: #475569; }
+#site-header .nidar-search-panel input { color: #0F172A; background: #fff; }
+#site-header .nidar-search-result,
+#site-header .nidar-search-result:visited { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+#site-header .nidar-search-result:hover { color: #00B894 !important; -webkit-text-fill-color: #00B894 !important; }
+#site-footer .nidar-footer { margin-top: 36px; }
+
+@media (min-width: 768px) {
+    .workspace-card,
+    section#tools.workspace-card {
+        min-height: 0;
+        contain: none;
+    }
 }
