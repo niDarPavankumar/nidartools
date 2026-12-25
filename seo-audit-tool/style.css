@@ -1,0 +1,64 @@
+/* SEO Audit Tool – Light Theme (works with shared common.min.css) */
+:root {
+  --primary: #2e7d32;
+  --text: #172033;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+
+/* Container reused from shared common.min.css */
+.container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+/* Hero / header area */
+.hero { padding: 2rem 0; text-align: center; }
+.hero h1 { font-size: 2rem; color: var(--text); margin: 0 0 0.5rem; }
+.hero .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 2rem; }
+
+/* Tab-switch container */
+.seo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.seo-tabs a { display: inline-flex; padding: 0.75rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.95rem; text-decoration: none; }
+.seo-tabs a:hover { background: #e2e8f0; border-color: var(--primary); color: var(--primary); }
+
+/* Tab content panels */
+.seo-tab-panel { padding: 2rem 0; }
+.seo-tab-panel.hidden { display: none !important; }
+
+/* Form inputs */
+.seo-input { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; box-sizing: border-box; }
+.seo-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
+
+.seo-textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: system-ui, sans-serif; font-size: 0.9rem; resize: vertical; min-height: 200px; box-sizing: border-box; }
+.seo-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
+
+/* Primary button */
+.seo-btn-primary { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.seo-btn-primary:hover { background: #2c6a2e; }
+
+/* Form label */
+.seo-label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text); font-size: 0.95rem; }
+
+/* Status messages */
+.seo-status { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Results panel */
+#results { margin-top: 2rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; display: none; }
+#results h2 { margin: 0 0 1rem; color: var(--primary); }
+#results p { margin: 0.5rem 0; color: var(--muted); }
+
+/* Broken links */
+#broken-list { margin-top: 1rem; }
+#broken-list li { margin-bottom: 0.5rem; padding: 0.5rem; background: #fef3c7; border-radius: 6px; color: #92400e; }
+#broken-list a { color: #92400e; word-break: break-all; text-decoration: underline; }
+
+/* Loader */
+#loader { display: none; padding: 2rem; text-align: center; }
+
+/* Print CSS */
+@media print {
+  body * { visibility: hidden; }
+  #results, #loader { visibility: visible; }
+  #results { position: absolute; left: 0; top: 0; width: 100%; background: #fff; }
+  header, footer, #loader, [class*="tab"] { display: none !important; }
+}
