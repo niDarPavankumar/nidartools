@@ -17,11 +17,11 @@
         .pro-hero {
             text-align: center;
             padding: 4rem 1rem 3rem;
-            background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%);
-            border-bottom: 1px solid #e2e8f0;
-            border-radius: 0 0 40px 40px;
-            margin-bottom: 3rem;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            margin: 24px auto 12px;
+            box-shadow: none;
         }
         
         .pro-badge {
@@ -55,15 +55,18 @@
         }
 
         /* Converter Box Styling */
-        .converter-container {
+        .unit-tool-main { width: 100%; min-width: 0; }
+        .converter-container.workspace-card {
+            width: calc(100% - 32px);
             max-width: 800px;
-            margin: -2rem auto 4rem;
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+            min-width: 0;
+            margin: 0 auto 32px;
+            padding: 30px;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 10px 30px -10px rgba(15,23,42,.08);
             position: relative;
-            z-index: 10;
         }
 
         .category-select-wrapper {
@@ -90,9 +93,9 @@
         }
 
         .category-select-wrapper select:focus {
-            border-color: #10b981;
+            border-color: #00B894;
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.12);
         }
 
         .conversion-grid {
@@ -111,9 +114,9 @@
         }
 
         .input-group:focus-within {
-            border-color: #10b981;
+            border-color: #00B894;
             background: #ffffff;
-            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 184, 148, 0.12);
         }
 
         .input-group select {
@@ -144,7 +147,7 @@
         }
 
         .swap-btn {
-            background: #10b981;
+            background: #00B894;
             color: white;
             width: 50px;
             height: 50px;
@@ -161,10 +164,11 @@
 
         .swap-btn:hover {
             transform: rotate(180deg);
-            background: #059669;
+            background: #00997A;
         }
 
         @media (max-width: 768px) {
+            .converter-container.workspace-card { width: calc(100% - 28px); padding: 20px; }
             .conversion-grid {
                 grid-template-columns: 1fr;
                 gap: 1rem;
@@ -177,8 +181,15 @@
                 transform: rotate(270deg);
             }
             .pro-hero {
-                padding: 3rem 1rem 4rem;
+                padding: 24px 16px 12px;
+                margin: 24px auto 8px;
             }
+        }
+        @media (max-width: 480px) {
+            .pro-hero { padding: 24px 16px 12px; margin-top: 16px; }
+            .pro-hero h1 { font-size: 2rem; }
+            .converter-container.workspace-card { width: calc(100% - 24px); padding: 18px; margin-bottom: 24px; }
+            .input-group { padding: 18px; }
         }
     </style>
 </head>
@@ -186,14 +197,14 @@
 
     <div id="site-header"></div>
 
-    <main>
+    <main class="unit-tool-main">
         <section class="pro-hero">
             <div class="pro-badge">✨ PRO CONVERTER</div>
             <h1>Instant Unit Converter.</h1>
             <p>Fast, accurate, and seamless conversions for length, weight, temperature, and more directly in your browser.</p>
         </section>
 
-        <div class="converter-container">
+        <div class="converter-container workspace-card">
             
             <div class="category-select-wrapper">
                 <select id="unitType" onchange="updateUnits()">
@@ -228,7 +239,7 @@
     <div id="site-footer"></div>
 
     <!-- Common JS -->
-    <script src="../assets/js/common.js?v=20261212"></script>
+    <script src="../assets/js/common.js?v=20261226"></script>
     
     <!-- Converter Logic -->
     <script>

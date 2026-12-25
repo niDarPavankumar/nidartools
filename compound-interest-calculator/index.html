@@ -7,16 +7,22 @@
     <meta name="description" content="Free SIP and Compound Interest calculator. Find your FIRE (Financial Independence, Retire Early) target number instantly.">
     <link rel="stylesheet" href="../assets/css/style.min.css?v=20261224">
     <style>
-        .pro-container { width: 100%; max-width: 800px; margin: 2rem auto 0; padding: 0 1rem 24px; }
+        .pro-container { width: 100%; max-width: 800px; min-width: 0; margin: 24px auto 0; padding: 0 16px 24px; }
         .hero-section { text-align: center; margin-bottom: 2rem; }
         .hero-section h1 { font-size: 2.2rem; color: #1e293b; margin-bottom: 0.5rem; }
         .hero-section p { color: #475569; font-size: 1.1rem; }
-        .calculator-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 0; }
+        .calculator-card.workspace-card { background: #fff; padding: 30px; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(15,23,42,.08); margin-bottom: 0; }
         .input-group { margin-bottom: 1.2rem; }
         .input-group label { display: block; font-weight: 600; color: #334155; margin-bottom: 0.5rem; }
         .input-group input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
-        .btn-calculate { width: 100%; background: #10b981; color: white; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-        .btn-calculate:hover { background: #059669; }
+        .btn-calculate { width: 100%; background: #00B894; color: white; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn-calculate:hover { background: #00997A; }
+        @media (max-width: 640px) {
+            .pro-container { margin-top: 20px; padding: 0 12px 20px; }
+            .calculator-card.workspace-card { padding: 20px; }
+            .hero-section { margin-bottom: 18px; }
+            .hero-section h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
+        }
         .results-section { display: none; background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 5px solid #3b82f6; }
         .result-item { margin-bottom: 1rem; font-size: 1.1rem; }
         .result-item span { font-weight: bold; font-size: 1.2rem; color: #0f172a; float: right; }
@@ -33,7 +39,7 @@
             <p>Track your wealth growth and calculate your early retirement target.</p>
         </div>
 
-        <div class="calculator-card">
+        <div class="calculator-card workspace-card">
             <div class="input-group">
                 <label>Initial Investment (₹)</label>
                 <input type="number" id="principal" value="100000">
@@ -54,7 +60,7 @@
                 <label>Monthly Expenses for Retirement (₹)</label>
                 <input type="number" id="expenses" value="50000" placeholder="Used to calculate FIRE Target">
             </div>
-            <button class="btn-calculate" onclick="calculateFIRE()">Calculate Wealth & FIRE Target</button>
+            <button class="btn-calculate nt-btn-primary" onclick="calculateFIRE()">Calculate Wealth & FIRE Target</button>
             
             <div id="results" class="results-section">
                 <div class="result-item">Total Invested Amount: <span id="resInvested">₹ 0</span></div>
@@ -72,7 +78,7 @@
         </div>
     </main>
     <div id="site-footer"></div>
-    <script src="../assets/js/common.js?v=20261212"></script>
+    <script src="../assets/js/common.js?v=20261226"></script>
     <script>
         function formatCurrency(num) {
             return "₹ " + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });

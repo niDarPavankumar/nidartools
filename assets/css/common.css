@@ -1159,7 +1159,7 @@ html, body {
 /* Keep the injected header footprint stable while allowing the footer to size naturally. */
 
 #site-header {
-    min-height: 80px; /* navbar min-height 76px + rainbow bar 4px */
+    min-height: 80px; /* reserved shared navigation height */
 }
 
 #site-footer {
@@ -1168,7 +1168,7 @@ html, body {
 
 @media (max-width: 900px) {
     #site-header {
-        min-height: 74px; /* mobile navbar min-height 70px + 3px bar */
+        min-height: 74px; /* reserved mobile navigation height */
     }
 }
 
@@ -1416,13 +1416,13 @@ h1, h2, h3, h4, h5, h6,
     position: sticky;
     top: 0;
     z-index: 9999;
-    background: rgba(255, 255, 255, .82);
-    border-bottom: 1px solid #E2E8F0;
+    background: rgba(255, 255, 255, .82) !important;
+    border-bottom: 1px solid #E2E8F0 !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
-#site-header .nidar-header { position: relative; background: transparent; border: 0; box-shadow: none; }
-#site-header .nidar-header::after { display: none; content: none; }
+#site-header .nidar-header { position: relative; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#site-header .nidar-header::after { display: none !important; content: none !important; background: none !important; box-shadow: none !important; height: 0 !important; }
 #site-header .nidar-logo-text { background: none; color: var(--nt-heading); -webkit-text-fill-color: currentColor; }
 #site-header .nidar-nav > a::after, #site-header .nidar-dropdown-btn::after { display: none; }
 #site-header .nidar-nav > a, #site-header .nidar-dropdown-btn { color: var(--nt-text); }
@@ -1460,16 +1460,21 @@ body > #site-footer { flex: 0 0 auto; min-height: 0 !important; }
     visibility: visible !important;
 }
 
-#site-header .nidar-nav a,
-#site-header .nidar-nav a:visited,
-#site-header .nidar-nav .nidar-dropdown-btn,
-#site-header .nidar-nav .nidar-dropdown-menu a,
-#site-header .nidar-logo,
-#site-header .nidar-logo:visited {
-    color: #334155 !important;
-    -webkit-text-fill-color: #334155 !important;
+#site-header .nidar-header .nidar-nav .nidar-header-link,
+#site-header .nidar-header .nidar-nav .nidar-header-link:visited,
+#site-header .nidar-header .nidar-nav .nidar-dropdown-btn,
+#site-header .nidar-header .nidar-logo,
+#site-header .nidar-header .nidar-logo:visited {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
     opacity: 1 !important;
     visibility: visible !important;
+}
+
+#site-header .nidar-header .nidar-nav .nidar-dropdown-menu .nidar-header-link,
+#site-header .nidar-header .nidar-nav .nidar-dropdown-menu .nidar-header-link:visited {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
 }
 
 #site-header .nidar-logo .nidar-logo-text {
@@ -1477,12 +1482,12 @@ body > #site-footer { flex: 0 0 auto; min-height: 0 !important; }
     -webkit-text-fill-color: #0F172A !important;
 }
 
-#site-header .nidar-nav a:hover,
-#site-header .nidar-nav a:focus-visible,
-#site-header .nidar-nav .nidar-dropdown-btn:hover,
-#site-header .nidar-nav .nidar-dropdown-btn:focus-visible,
-#site-header .nidar-nav .nidar-dropdown-menu a:hover,
-#site-header .nidar-logo:hover {
+#site-header .nidar-header .nidar-nav .nidar-header-link:hover,
+#site-header .nidar-header .nidar-nav .nidar-header-link:focus-visible,
+#site-header .nidar-header .nidar-nav .nidar-dropdown-btn:hover,
+#site-header .nidar-header .nidar-nav .nidar-dropdown-btn:focus-visible,
+#site-header .nidar-header .nidar-nav .nidar-dropdown-menu .nidar-header-link:hover,
+#site-header .nidar-header .nidar-logo:hover {
     color: #00B894 !important;
     -webkit-text-fill-color: #00B894 !important;
 }
@@ -1496,6 +1501,13 @@ body > #site-footer { flex: 0 0 auto; min-height: 0 !important; }
 #site-header .nidar-search-result:visited { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
 #site-header .nidar-search-result:hover { color: #00B894 !important; -webkit-text-fill-color: #00B894 !important; }
 #site-footer .nidar-footer { margin-top: 36px; }
+
+.workspace-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, .08);
+}
 
 @media (min-width: 768px) {
     .workspace-card,

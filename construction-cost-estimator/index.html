@@ -7,7 +7,7 @@
     <meta name="description" content="Free online Construction BOQ Calculator & building cost estimator. Calculate house construction cost per sq ft, material split (cement, steel, sand, bricks), and labor charges instantly.">
     <link rel="canonical" href="https://nidartools.com/construction-cost-estimator/">
     <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
-    <link rel="stylesheet" href="/assets/css/common.min.css?v=20261224">
+    <link rel="stylesheet" href="/assets/css/common.min.css?v=20261226">
     <link rel="stylesheet" href="/assets/css/style.min.css?v=20261224">
     <script type="application/ld+json">
     {
@@ -59,20 +59,20 @@
     }
     </script>
     <style>
-        .pro-container { max-width: 900px; margin: 3rem auto; padding: 0 1rem; }
+        .pro-container { width: 100%; max-width: 900px; min-width: 0; margin: 24px auto 0; padding: 0 16px 24px; }
         .hero-section { text-align: center; margin-bottom: 2rem; }
         .hero-section h1 { font-size: 2.2rem; color: #1e293b; margin-bottom: 0.5rem; }
         .hero-section p { color: #475569; font-size: 1.1rem; }
         
-        .calculator-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .calculator-card.workspace-card { background: #fff; padding: 30px; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(15,23,42,.08); margin-bottom: 24px; }
         
         .input-group { margin-bottom: 1.5rem; }
         .input-group label { display: block; font-weight: 600; color: #334155; margin-bottom: 0.5rem; }
         .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
-        .input-group input:focus, .input-group select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .input-group input:focus, .input-group select:focus { border-color: #00B894; box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.12); }
         
-        .btn-calculate { width: 100%; background: #3b82f6; color: white; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-        .btn-calculate:hover { background: #2563eb; }
+        .btn-calculate { width: 100%; min-height: 48px; background: #00B894; color: #fff; border: none; padding: 14px 16px; font-size: 1rem; font-weight: 700; border-radius: 12px; cursor: pointer; transition: 0.25s ease; }
+        .btn-calculate:hover { background: #00997A; }
         
         .results-section { display: none; margin-top: 2rem; }
         .total-cost-box { background: #f8fafc; border-left: 5px solid #10b981; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; text-align: center; }
@@ -80,7 +80,7 @@
         .total-cost-box p { color: #64748b; margin: 0; font-size: 1.1rem; }
         
         .cost-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-        .split-card { background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .split-card { background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 16px; box-shadow: 0 8px 24px -10px rgba(15,23,42,.08); text-align: center; }
         .split-card h3 { margin: 0 0 0.5rem 0; color: #475569; font-size: 1.1rem; }
         .split-card .amount { font-size: 1.5rem; font-weight: bold; color: #0f172a; }
         
@@ -92,6 +92,12 @@
         .btn-print { background: #64748b; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; float: right; margin-bottom: 1rem; }
         .btn-print:hover { background: #475569; }
 
+        @media (max-width: 640px) {
+            .pro-container { margin-top: 20px; padding: 0 12px 20px; }
+            .calculator-card.workspace-card { padding: 20px; }
+            .hero-section { margin-bottom: 18px; }
+            .hero-section h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
+        }
         @media print {
             body * { visibility: hidden; }
             #printableArea, #printableArea * { visibility: visible; }
@@ -108,7 +114,7 @@
             <p>Calculate BOQ, Material & Labor Costs for your dream home.</p>
         </div>
 
-        <div class="calculator-card">
+        <div class="calculator-card workspace-card">
             <div class="input-group">
                 <label>Built-up Area (in Sq. Ft.)</label>
                 <input type="number" id="areaInput" placeholder="e.g., 1000" min="100">
@@ -121,7 +127,7 @@
                     <option value="2200">Luxury / High-End (₹2200/sq.ft)</option>
                 </select>
             </div>
-            <button class="btn-calculate" onclick="calculateCost()">Calculate Total Cost & BOQ</button>
+            <button class="btn-calculate nt-btn-primary" onclick="calculateCost()">Calculate Total Cost & BOQ</button>
         </div>
 
         <div class="results-section" id="resultsSection">
@@ -147,7 +153,7 @@
                     </div>
                 </div>
 
-                <div class="calculator-card">
+                <div class="calculator-card workspace-card">
                     <h3 style="margin-top: 0; color: #1e293b;">Bill of Quantities (BOQ) - Material Breakdown</h3>
                     <p style="color: #64748b; font-size: 0.9rem;">Estimated breakdown of the material cost.</p>
                     <table class="boq-table">
@@ -167,7 +173,7 @@
         </div>
     </main>
     <div id="site-footer"></div>
-    <script src="../assets/js/common.js?v=20261212"></script>
+    <script src="../assets/js/common.js?v=20261226"></script>
     <script>
         function formatCurrency(num) {
             return "₹ " + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
