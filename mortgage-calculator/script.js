@@ -21,8 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("calculateBtn").addEventListener("click", calculateMortgage);
     
     // Auto calculate on input change for smooth user experience
-    const inputs = document.querySelectorAll('.input-section input, .input-section select');
-    inputs.forEach(input => input.addEventListener('input', calculateMortgage));
+    const calculatorFields = document.querySelectorAll('.input-section input, .input-section select');
+    calculatorFields.forEach(input => input.addEventListener('input', calculateMortgage));
 });
 
 function calculateMortgage() {
