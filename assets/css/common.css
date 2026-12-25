@@ -1239,3 +1239,120 @@ html, body {
         animation: none;
     }
 }
+
+/* niDar light design system */
+:root {
+    --nt-bg: #F8FAFC;
+    --nt-surface: #FFFFFF;
+    --nt-primary: #00B894;
+    --nt-primary-hover: #00997A;
+    --nt-heading: #0F172A;
+    --nt-text: #475569;
+    --nt-muted: #64748B;
+    --nt-border: #E2E8F0;
+    --nt-radius: 12px;
+}
+
+.workspace-card {
+    border: 1px solid var(--nt-border);
+    border-radius: var(--nt-radius);
+    background: var(--nt-surface);
+}
+
+.segmented-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.segmented-tab {
+    border: 1px solid var(--nt-border);
+    border-radius: 999px;
+    background: var(--nt-surface);
+    color: var(--nt-text);
+    cursor: pointer;
+}
+
+.segmented-tab.active {
+    border-color: var(--nt-primary);
+    background: #EAFaf6;
+    color: #087F68;
+}
+
+.nt-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: var(--nt-radius);
+    background: var(--nt-primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.nt-btn-primary:hover { background: var(--nt-primary-hover); transform: translateY(-1px); }
+
+.nt-input {
+    min-height: 44px;
+    border: 1px solid var(--nt-border);
+    border-radius: var(--nt-radius);
+    background: var(--nt-surface);
+    color: var(--nt-heading);
+    font: inherit;
+}
+
+.nt-input:focus-visible { outline: 3px solid rgba(0, 184, 148, .2); border-color: var(--nt-primary); }
+
+.nt-badge-new, .nt-badge-pro {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 7px;
+    border-radius: 6px;
+    font-size: .62rem;
+    line-height: 1;
+    font-weight: 850;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.nt-badge-new { background: #EAFaf6; color: #087F68; }
+.nt-badge-pro { background: #FFF4DD; color: #9A5B00; }
+
+.nt-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--nt-muted); font-size: .875rem; }
+.nt-breadcrumb a { color: var(--nt-text); text-decoration: none; }
+.nt-breadcrumb a:hover { color: var(--nt-primary-hover); }
+
+/* Keep injected shared navigation aligned with the light design system. */
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, .94);
+    border-bottom: 1px solid var(--nt-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+#site-header .nidar-header {
+    position: relative;
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+#site-header .nidar-header::after { display: none; }
+#site-header .nidar-dropdown-menu { width: min(1040px, calc(100vw - 32px)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#site-header .nidar-dropdown-menu a { color: var(--nt-text); }
+#site-header .nidar-dropdown-section strong { color: var(--nt-heading); }
+
+@media (max-width: 900px) {
+    #site-header .nidar-dropdown-menu,
+    #site-header .nidar-more-dropdown .nidar-dropdown-menu { width: 100%; grid-template-columns: 1fr; }
+}
