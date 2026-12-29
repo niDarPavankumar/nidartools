@@ -1,153 +1,228 @@
-// Strict mode + DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
+  // ---- Helpers ----
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(raw) {
+    try {
+      const u = new URL(raw);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.toString() : null;
+    } catch {
+      return null;
+    }
+  }
+
   // ---- Tab switching ----
   const auditByUrlTab = document.getElementById('auditByUrlTab');
   const pasteHtmlTab = document.getElementById('pasteHtmlTab');
   const urlTab = document.getElementById('urlTab');
   const htmlTab = document.getElementById('htmlTab');
 
-  if (auditByUrlTab) {
+  if (auditByUrlTab && pasteHtmlTab) {
     auditByUrlTab.addEventListener('click', (e) => {
       e.preventDefault();
       urlTab.style.display = 'block';
       htmlTab.style.display = 'none';
+      auditByUrlTab.classList.add('active');
+      pasteHtmlTab.classList.remove('active');
     });
-  }
-  if (pasteHtmlTab) {
     pasteHtmlTab.addEventListener('click', (e) => {
       e.preventDefault();
       urlTab.style.display = 'none';
       htmlTab.style.display = 'block';
+      pasteHtmlTab.classList.add('active');
+      auditByUrlTab.classList.remove('active');
     });
   }
 
-  // ---- showResults: renders the SEO audit dashboard from a data object ----
-  // Accepts either the API response shape or a client-side parsed shape.
-  function showResults(data) {
-    const resultsDiv = document.getElementById('results');
-    const loader = document.getElementById('loader');
-
-    // Build health score from checks
-    let score = 0;
-    data.checks.forEach(c => { if (c.status === 'pass') score++; });
-    const healthScore = Math.min(100, Math.max(0, Math.round((score / data.checks.length) * 100)));
-
-    // Critical issues list
-    const criticalList = document.createElement('ul');
-    criticalList.style.marginTop = '1rem';
-    data.critical.forEach(c => {
-      const li = document.createElement('li');
-      li.style.marginBottom = '0.5rem';
-      li.style.padding = '0.5rem';
-      li.style.background = '#fef3c7';
-      li.style.borderRadius = '6px';
-      li.style.color = '#92400e';
-      li.innerHTML = `<strong>${c.label}:</strong> ${c.detail || c.fix || ''}`;
-      criticalList.appendChild(li);
-    });
-
-    // Check-by-check table
-    const checksDiv = document.createElement('div');
-    checksDiv.style.marginTop = '1rem';
-    checksDiv.innerHTML = data.checks.map(c => {
-      const statusColor = c.status === 'pass' ? 'green' : c.status === 'warn' ? 'orange' : 'red';
-      return `<li style="margin-bottom: 0.5rem;">
-                <strong>${c.label}:</strong> <span style="color:${statusColor}">${c.status}: ${c.value}</span>
-                ${c.suggestion ? `<br><small style="color:#64748b;font-size:0.8rem">${c.suggestion}</small>` : ''}
-              </li>`;
-    }).join('');
-
-    // Broken links subsection
-    const brokenSection = document.createElement('div');
-    brokenSection.style.marginTop = '1rem';
-    brokenSection.innerHTML = data.brokenLinks && data.brokenLinks.length > 0
-      ? `<p><strong>Broken internal links (sampled up to 10):</strong></p>` +
-        `<ul id="broken-list">${data.brokenLinks.map(b => `<li><a href="${b.url}" target="_blank">${b.url}</a> — status: ${b.status}</li>`).join('')}</ul>`
-      : '';
-
-    // Print button
-    const printBtn = document.createElement('button');
-    printBtn.style.marginTop = '1rem';
-    printBtn.style.padding = '0.5rem 1rem';
-    printBtn.style.background = '#2e7d32';
-    printBtn.style.color = '#fff';
-    printBtn.style.border = 'none';
-    printBtn.style.borderRadius = '6px';
-    printBtn.style.cursor = 'pointer';
-    printBtn.textContent = 'Print / Save as PDF';
-    printBtn.onclick = () => {
-      window.print();
-    };
-
-    // Assemble UI
-    resultsDiv.innerHTML = `
-      <h3>SEO Audit Results</h3>
-      <p>Health Score: <strong>${healthScore}</strong>/100</p>
-      <p>Checks Passed: <strong>${score}</strong> / ${data.checks.length}</p>
-      ${criticalList.outerHTML}
-      ${checksDiv.innerHTML}
-      ${brokenSection.innerHTML}
-    `;
-    resultsDiv.appendChild(printBtn);
-    resultsDiv.style.display = 'block';
-    loader.style.display = 'none';
-  }
-
-  // ---- Audit by URL ----
   const urlInput = document.getElementById('urlInput');
   const startAuditBtn = document.getElementById('startAuditBtn');
   const urlStatus = document.getElementById('urlStatus');
   const resultsDiv = document.getElementById('results');
   const loader = document.getElementById('loader');
 
+  // ---- Render results safely (XSS-proof + fixes <title> swallowing bug) ----
+  function showResults(data) {
+    const checks = Array.isArray(data.checks) ? data.checks : [];
+    const critical = Array.isArray(data.critical) ? data.critical : [];
+    const brokenLinks = Array.isArray(data.brokenLinks) ? data.brokenLinks : [];
+
+    const passed = checks.filter(c => c.status === 'pass').length;
+    const computedScore = checks.length > 0 ? Math.round((passed / checks.length) * 100) : 0;
+    const healthScore = (typeof data.healthScore === 'number' && !Number.isNaN(data.healthScore))
+      ? Math.min(100, Math.max(0, Math.round(data.healthScore)))
+      : computedScore;
+
+    resultsDiv.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'SEO Audit Results';
+    resultsDiv.appendChild(heading);
+
+    const scoreP = document.createElement('p');
+    scoreP.innerHTML = `Health Score: <strong>${escapeHtml(healthScore)}</strong>/100`;
+    resultsDiv.appendChild(scoreP);
+
+    const passedP = document.createElement('p');
+    passedP.innerHTML = `Checks Passed: <strong>${escapeHtml(passed)}</strong> / ${escapeHtml(checks.length)}`;
+    resultsDiv.appendChild(passedP);
+
+    if (critical.length > 0) {
+      const critTitle = document.createElement('h4');
+      critTitle.style.marginTop = '1rem';
+      critTitle.textContent = `Critical Issues (${critical.length})`;
+      resultsDiv.appendChild(critTitle);
+
+      const critList = document.createElement('ul');
+      critList.style.marginTop = '0.5rem';
+      critical.forEach(c => {
+        const li = document.createElement('li');
+        li.style.cssText = 'margin-bottom:0.5rem;padding:0.5rem;background:#fef3c7;border-radius:6px;color:#92400e;';
+        const strong = document.createElement('strong');
+        strong.textContent = (c.label || 'Issue') + ': ';
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(c.detail || c.fix || ''));
+        critList.appendChild(li);
+      });
+      resultsDiv.appendChild(critList);
+    }
+
+    const checksUl = document.createElement('ul');
+    checksUl.style.cssText = 'margin-top:1rem;padding-left:1.25rem;';
+    checks.forEach(c => {
+      const li = document.createElement('li');
+      li.style.marginBottom = '0.65rem';
+
+      const statusColor = c.status === 'pass' ? '#16a34a' : c.status === 'warn' ? '#d97706' : '#dc2626';
+
+      const strong = document.createElement('strong');
+      strong.textContent = (c.label || 'Check') + ': ';
+      li.appendChild(strong);
+
+      const badge = document.createElement('span');
+      badge.style.color = statusColor;
+      badge.style.fontWeight = '600';
+      badge.textContent = `${c.status || 'info'}: ${c.value ?? ''}`;
+      li.appendChild(badge);
+
+      if (c.suggestion) {
+        li.appendChild(document.createElement('br'));
+        const small = document.createElement('small');
+        small.style.cssText = 'color:#64748b;font-size:0.85rem;';
+        small.textContent = c.suggestion;
+        li.appendChild(small);
+      }
+      checksUl.appendChild(li);
+    });
+    resultsDiv.appendChild(checksUl);
+
+    if (brokenLinks.length > 0) {
+      const brokenWrap = document.createElement('div');
+      brokenWrap.style.marginTop = '1rem';
+      const bp = document.createElement('p');
+      const bs = document.createElement('strong');
+      bs.textContent = 'Broken internal links (sampled up to 10):';
+      bp.appendChild(bs);
+      brokenWrap.appendChild(bp);
+
+      const ul = document.createElement('ul');
+      ul.id = 'broken-list';
+      brokenLinks.forEach(b => {
+        const li = document.createElement('li');
+        const safe = safeHttpUrl(b.url);
+        if (safe) {
+          const a = document.createElement('a');
+          a.href = safe;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = b.url;
+          li.appendChild(a);
+        } else {
+          li.textContent = String(b.url || '');
+        }
+        li.appendChild(document.createTextNode(` — status: ${b.status ?? b.error ?? 'error'}`));
+        ul.appendChild(li);
+      });
+      brokenWrap.appendChild(ul);
+      resultsDiv.appendChild(brokenWrap);
+    }
+
+    const printBtn = document.createElement('button');
+    printBtn.style.cssText = 'margin-top:1rem;padding:0.5rem 1rem;background:#2e7d32;color:#fff;border:none;border-radius:6px;cursor:pointer;';
+    printBtn.textContent = 'Print / Save as PDF';
+    printBtn.onclick = () => window.print();
+    resultsDiv.appendChild(printBtn);
+
+    resultsDiv.style.display = 'block';
+    loader.style.display = 'none';
+  }
+
+  // ---- Audit by URL ----
   if (startAuditBtn) {
     startAuditBtn.addEventListener('click', async () => {
       const target = urlInput.value.trim();
-      if (!target) { urlStatus.textContent = 'Please enter a URL.'; return; }
-      urlStatus.textContent = 'Initializing…';
+      if (!target) {
+        urlStatus.textContent = 'Please enter a URL.';
+        urlStatus.style.color = '#e53e3e';
+        return;
+      }
+
+      urlStatus.textContent = 'Analyzing website…';
       urlStatus.style.color = '#64748b';
       loader.style.display = 'block';
       resultsDiv.style.display = 'none';
 
+      let resp;
       try {
-        const resp = await fetch('/api/seo-audit?url=' + encodeURIComponent(target), {
+        resp = await fetch('/api/seo-audit?url=' + encodeURIComponent(target), {
           headers: { 'Accept': 'application/json' }
         });
-        const data = await resp.json();
-        loader.style.display = 'none';
-
-        if (data.error) {
-          urlStatus.textContent = data.error;
-          urlStatus.style.color = '#e53e3e';
-          return;
-        }
-
-        // Build a checks-only subset for the HTML-rendering path,
-        // but keep the full data object for showResults.
-        const clientChecks = data.checks.map(c => ({
-          id: c.id,
-          label: c.label,
-          status: c.status,
-          value: c.value,
-          suggestion: c.suggestion
-        }));
-
-        // Also pull brokenLinks from the API response if present
-        const clientBroken = data.brokenLinks || [];
-
-        // Show results using the shared showResults helper
-        showResults({
-          checks: clientChecks,
-          critical: data.critical,
-          brokenLinks: clientBroken,
-          healthScore: data.healthScore
-        });
       } catch (err) {
-        // Network / fetch error — distinguish from rendering errors
         loader.style.display = 'none';
-        urlStatus.textContent = 'Network error: ' + (err.message || 'failed to fetch');
+        urlStatus.textContent = 'Network error: ' + (err.message || 'failed to reach server');
         urlStatus.style.color = '#e53e3e';
+        return;
       }
+
+      let data = null;
+      const rawText = await resp.text();
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = null;
+      }
+
+      loader.style.display = 'none';
+
+      if (!resp.ok || !data) {
+        urlStatus.textContent = (data && data.error)
+          ? data.error
+          : `Server error (HTTP ${resp.status}). Please try again.`;
+        urlStatus.style.color = '#e53e3e';
+        return;
+      }
+
+      if (data.error) {
+        urlStatus.textContent = data.error;
+        urlStatus.style.color = '#e53e3e';
+        return;
+      }
+
+      if (!Array.isArray(data.checks)) {
+        urlStatus.textContent = 'Unexpected response from audit API.';
+        urlStatus.style.color = '#e53e3e';
+        return;
+      }
+
+      urlStatus.textContent = 'Audit complete!';
+      urlStatus.style.color = '#16a34a';
+      showResults(data);
     });
   }
 
@@ -159,86 +234,74 @@ document.addEventListener('DOMContentLoaded', () => {
   if (runHtmlAuditBtn) {
     runHtmlAuditBtn.addEventListener('click', () => {
       const html = htmlInput.value.trim();
-      if (!html) { htmlStatus.textContent = 'Please paste HTML.'; return; }
+      if (!html) {
+        htmlStatus.textContent = 'Please paste HTML.';
+        htmlStatus.style.color = '#e53e3e';
+        return;
+      }
       htmlStatus.textContent = 'Parsing…';
       htmlStatus.style.color = '#64748b';
       loader.style.display = 'block';
       resultsDiv.style.display = 'none';
 
-      // Client-side regex parsing (fallback when fetch blocked)
       const checks = [];
 
-      // Title
-      const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
-      const title = titleMatch ? titleMatch[1] : null;
+      const titleMatch = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+      const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : null;
       if (title && title.length >= 10 && title.length <= 60) {
-        checks.push({ id: 'title', label: 'Page Title', status: 'pass', value: title, suggestion: 'Title length 10-60 chars.' });
+        checks.push({ id: 'title', label: 'Page Title (<title>)', status: 'pass', value: title, suggestion: 'Title length is within 10-60 chars.' });
+      } else if (title) {
+        checks.push({ id: 'title', label: 'Page Title (<title>)', status: 'warn', value: title, suggestion: `Length ${title.length} chars; aim for 10-60 chars.` });
       } else {
-        const len = title ? title.length : 0;
-        checks.push({ id: 'title', label: 'Page Title', status: len >= 10 && len <= 60 ? 'warn' : 'fail', value: title || 'Missing', suggestion: len >= 10 && len <= 60 ? 'Title OK' : 'Add title 10-60 chars.' });
+        checks.push({ id: 'title', label: 'Page Title (<title>)', status: 'fail', value: 'Missing', suggestion: 'Add a <title> tag (10-60 chars).' });
       }
 
-      // Description
-      const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["'][^>]*>/i);
-      const metaDesc = descMatch ? descMatch[1] : null;
+      let metaDesc = null;
+      const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+      for (const tag of metaTags) {
+        if (/\bname\s*=\s*["']description["']/i.test(tag)) {
+          const cm = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+          if (cm) { metaDesc = cm[1]; break; }
+        }
+      }
       if (metaDesc) {
         const dlen = metaDesc.length;
         if (dlen >= 50 && dlen <= 160) {
-          checks.push({ id: 'description', label: 'Meta Description', status: 'pass', value: metaDesc, suggestion: 'Meta description OK.' });
+          checks.push({ id: 'description', label: 'Meta Description', status: 'pass', value: metaDesc, suggestion: 'Meta description length is within 50-160 chars.' });
         } else {
-          checks.push({ id: 'description', label: 'Meta Description', status: 'warn', value: metaDesc, suggestion: `Length ${dlen} chars; aim 50-160.` });
+          checks.push({ id: 'description', label: 'Meta Description', status: 'warn', value: metaDesc, suggestion: `Length ${dlen} chars; aim for 50-160 chars.` });
         }
       } else {
-        checks.push({ id: 'description', label: 'Meta Description', status: 'fail', value: 'Missing', suggestion: 'Add meta description.' });
+        checks.push({ id: 'description', label: 'Meta Description', status: 'fail', value: 'Missing', suggestion: 'Add a meta description.' });
       }
 
-      // Canonical
-      const canonMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i);
-      const canonical = canonMatch ? /href=["']([^"']+)["'][^>]*>/.exec(canonMatch[0])?.[1] : null;
-      checks.push({ id: 'canonical', label: 'Canonical URL', status: canonical ? 'pass' : 'fail', value: canonical || 'Missing', suggestion: canonical ? 'Set.' : 'Add rel=canonical.' });
+      const canonMatch = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
+      const canonical = canonMatch ? /href=["']([^"']+)["']/i.exec(canonMatch[0])?.[1] : null;
+      checks.push({ id: 'canonical', label: 'Canonical URL', status: canonical ? 'pass' : 'fail', value: canonical || 'Missing', suggestion: canonical ? 'Canonical tag is set.' : 'Add <link rel="canonical">.' });
 
-      // Viewport
-      const viewportMatch = html.match(/<meta[^>]+name=["']viewport["'][^>]*>/i);
-      const hasViewport = !!viewportMatch;
-      checks.push({ id: 'viewport', label: 'Viewport', status: hasViewport ? 'pass' : 'fail', value: hasViewport ? 'Present' : 'Missing', suggestion: hasViewport ? 'Set.' : 'Add <meta name=viewport>.' });
+      const hasViewport = /<meta\b[^>]*name=["']viewport["'][^>]*>/i.test(html);
+      checks.push({ id: 'viewport', label: 'Viewport', status: hasViewport ? 'pass' : 'fail', value: hasViewport ? 'Present' : 'Missing', suggestion: hasViewport ? 'Viewport tag is set.' : 'Add <meta name="viewport">.' });
 
-      // H1
-      const h1s = html.match(/<h1[^>]*>([^<]+)<\/h1>/gi) || [];
-      const h1Count = h1s.length;
-      if (h1Count === 1) {
-        checks.push({ id: 'h1', label: 'H1 Heading', status: 'pass', value: h1s[0].replace(/<[^>]+>/g, ''), suggestion: 'One H1 present.' });
-      } else if (h1Count === 0) {
-        checks.push({ id: 'h1', label: 'H1 Heading', status: 'fail', value: 'Missing', suggestion: 'Add one H1.' });
+      const h1s = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi) || [];
+      if (h1s.length === 1) {
+        checks.push({ id: 'h1', label: 'H1 Heading', status: 'pass', value: h1s[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), suggestion: 'One H1 heading present.' });
+      } else if (h1s.length === 0) {
+        checks.push({ id: 'h1', label: 'H1 Heading', status: 'fail', value: 'Missing', suggestion: 'Add exactly one H1 heading.' });
       } else {
-        checks.push({ id: 'h1', label: 'H1 Heading', status: 'warn', value: h1Count + ' headings', suggestion: 'Use exactly one H1.' });
+        checks.push({ id: 'h1', label: 'H1 Heading', status: 'warn', value: `${h1s.length} headings`, suggestion: 'Use exactly one H1 heading.' });
       }
 
-      // Simple score
-      let score = 0;
-      checks.forEach(c => { if (c.status === 'pass') score++; });
-      const healthScore = Math.round((score / checks.length) * 100);
+      const passed = checks.filter(c => c.status === 'pass').length;
+      const healthScore = Math.round((passed / checks.length) * 100);
 
-      // Build a compatible data object for showResults
-      const clientBroken = html.match(/<a[^>]+href="[^"]+"[^>]*>/) ? [] : []; // no network checks client-side
-
-      showResults({
-        checks,
-        critical: [],
-        brokenLinks: clientBroken,
-        healthScore
-      });
-      resultsDiv.style.display = 'block';
-      loader.style.display = 'none';
+      htmlStatus.textContent = 'HTML audit complete!';
+      htmlStatus.style.color = '#16a34a';
+      showResults({ checks, critical: [], brokenLinks: [], healthScore });
     });
   }
 
   // ---- Initial state ----
-  urlStatus.textContent = 'Enter a URL above to begin.';
-  resultsDiv.style.display = 'none';
-  loader.style.display = 'none';
+  if (urlStatus) urlStatus.textContent = 'Enter a URL above to begin.';
+  if (resultsDiv) resultsDiv.style.display = 'none';
+  if (loader) loader.style.display = 'none';
 });
-
-// Minimal fetch wrapper with timeout for Cloudflare Pages Functions
-function fetchApi(path, init = {}) {
-  return fetch(path, { ...init, credentials: 'omit' });
-}
