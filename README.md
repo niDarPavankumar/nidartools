@@ -1,19 +1,26 @@
-# nidartools
-niDar Tools - A suite of fast, secure, and privacy-focused online utility tools for daily office, academic, and digital tasks. Developed &amp; Managed by niDar Marketing And Services (Govt. of India MSME Registered).
-# ⚡ niDar Tools
+# niDar Tools
 
-Welcome to **niDar Tools** - a globally optimized, privacy-focused suite of online utility tools designed to make daily office and digital tasks easier.
+A suite of fast, mobile-friendly online utility tools for images, PDFs, calculators, text, developer workflows, and career preparation — developed and maintained by **niDar Marketing And Services** (Govt. of India MSME Registered).
 
-Developed & Managed by **niDar Marketing And Services** (MSME Registered, Govt. of India).
-
-## 🌟 Key Features
-- **100% Privacy Focused:** All processing happens directly inside your web browser. Your images and documents are never uploaded to any server.
-- **Lightning Fast:** Hosted on high-speed global CDNs for instant loading.
-- **Mobile Friendly:** Fully responsive design that works beautifully on any Android, iOS, or desktop device.
-
-## 🛠️ Available Tools
-1. **Super Image Resizer & Compressor:** Crop, resize (PX, CM, MM, IN), change background colors, and compress images to specific KB/MB limits instantly.
-
-## ⚖️ Legal & Attribution
-This portal is developed, maintained, and operated by **niDar Marketing And Services**.
+- **Website:** https://nidartools.com
 - **Official Email:** nidarmarketingandservices@gmail.com
+
+## Highlights
+- **31+ Active Tools** across 6 category hubs: Image Tools, PDF & Document, Calculators, Text Tools, Developer Utilities, and AI & Career Tools.
+- **Privacy First:** Image, PDF, calculator, text, and developer tools run directly in the browser without uploading files. Server-assisted tools (**ATS Resume Checker** via `/api/analyze` and **SEO Audit Tool** via `/api/seo-audit`) process only the submitted request data over HTTPS.
+- **Fast & Global:** Hosted on Cloudflare Pages with optimized assets, clean URLs, and security headers.
+
+## Maintenance & Quality Checks
+Legacy one-off scripts are archived in `scripts/legacy/`. Use the unified scripts below instead:
+
+    # Audit site health, SEO tags, sitemap sync, CSS loading, and large assets
+    python3 scripts/audit_site.py
+
+    # Sync missing canonical, Open Graph, Twitter Card, JSON-LD, sitemap.xml, llms.txt, and robots.txt
+    python3 scripts/sync_site.py
+
+    # Syntax-check Cloudflare Pages API functions
+    node --input-type=module --check < functions/api/analyze.js
+    node --input-type=module --check < functions/api/seo-audit.js
+
+See `AGENTS.md` for repository and AI-agent coding rules.
