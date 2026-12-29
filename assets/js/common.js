@@ -28,14 +28,14 @@
     }
 
     function loadCommonCSS() {
-        if (document.querySelector('link[data-nidar-common-css]')) {
+        if (document.querySelector('link[data-nidar-common-css], link[href*="common.min.css"], link[href*="common.css"]')) {
             return;
         }
 
         const link = document.createElement('link');
 
         link.rel = 'stylesheet';
-        link.href = '/assets/css/common.css?v=20261226';
+        link.href = '/assets/css/common.min.css?v=20261226';
         link.dataset.nidarCommonCss = 'true';
 
         document.head.appendChild(link);
