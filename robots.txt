@@ -5,6 +5,8 @@ Allow: /
 Disallow: /content/
 Disallow: /*/content/
 Disallow: /api/
+Disallow: /scripts/
+Disallow: /archive/
 Disallow: /100
 Disallow: /privacy$  # Blocks the unclean URL without trailing slash
 

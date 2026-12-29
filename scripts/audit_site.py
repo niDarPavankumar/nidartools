@@ -34,7 +34,7 @@ def main():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(
             d for d in dirnames
-            if d not in {".git", "content", "assets", "functions", "scripts"}
+            if d not in {".git", "content", "assets", "functions", "scripts", "archive"}
         )
         if "index.html" in filenames:
             p = Path(dirpath) / "index.html"

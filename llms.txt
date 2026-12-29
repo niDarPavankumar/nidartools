@@ -1,8 +1,50 @@
 # niDar Tools
 
-Welcome to the niDar Tools AI overview. We provide a suite of free online utilities for everyday tasks.
+A suite of free, fast, privacy-focused online utility tools for images, PDFs, calculators, text, developer tasks, and career prep.
+
+## Category Hubs
+- [AI & Career Tools](https://nidartools.com/ai-career-tools/)
+- [Calculators](https://nidartools.com/calculators/)
+- [Developer Utilities](https://nidartools.com/developer-tools/)
+- [Image Tools](https://nidartools.com/image-tools/)
+- [PDF & Document](https://nidartools.com/pdf-tools/)
+- [Text Tools](https://nidartools.com/text-tools/)
 
 ## Available Tools
+- [Free Age Calculator](https://nidartools.com/age-calculator/)
+- [Free ATS Resume Checker](https://nidartools.com/ats-checker/)
+- [Free Background Remover](https://nidartools.com/background-remover/)
+- [Free Base64 Encoder & Decoder Online](https://nidartools.com/base64-encoder-decoder/)
+- [Compound Interest & FIRE Calculator - Plan Early Retirement](https://nidartools.com/compound-interest-calculator/)
+- [Free Construction BOQ Calculator & House Cost Estimator (Material & Labor)](https://nidartools.com/construction-cost-estimator/)
+- [Free EMI Calculator](https://nidartools.com/emi-calculator/)
+- [Exam Photo, Signature & Thumb Impression Resizer](https://nidartools.com/exam-photo-resizer/)
+- [Free GST Calculator Online](https://nidartools.com/gst-calculator/)
+- [Free Favicon & Icon Kit Generator Online](https://nidartools.com/icon-kit-generator/)
+- [Free Image Compressor Online](https://nidartools.com/image-compressor/)
+- [Free Image Format Converter](https://nidartools.com/image-converter/)
+- [Free Image Resizer Online — Resize Photo in PX, MM & KB (No Signup)](https://nidartools.com/image-resizer/)
+- [Free Image to PDF Converter Online](https://nidartools.com/image-to-pdf/)
 - [Pro Image Watermark](https://nidartools.com/image-watermark/)
+- [Free JSON Formatter & Validator Online](https://nidartools.com/json-formatter/)
+- [Advanced Mortgage Calculator](https://nidartools.com/mortgage-calculator/)
+- [Free AI Name Generator](https://nidartools.com/namocrux/)
+- [Free Strong Password Generator Online](https://nidartools.com/password-generator/)
+- [Free PDF Merger & Splitter Online](https://nidartools.com/pdf-merger-splitter/)
+- [Free PDF to Word Converter Online](https://nidartools.com/pdf-to-word/)
+- [Free Percentage Calculator Online](https://nidartools.com/percentage-calculator/)
+- [Pro PDF Editor - Pro Suite by niDar Tools](https://nidartools.com/pro-pdf-editor/)
+- [Pro Word Counter - Advanced SEO Keyword Density & Stats](https://nidartools.com/pro-word-counter/)
+- [Pro Word to PDF Converter - 100% Free & Secure](https://nidartools.com/pro-word-to-pdf/)
+- [Free QR Code Generator Online](https://nidartools.com/qr-generator/)
+- [niDar SEO Audit Tool — Analyze Website SEO Health](https://nidartools.com/seo-audit-tool/)
+- [SIP Calculator](https://nidartools.com/sip-calculator/)
+- [Unit Converter - Pro Suite by niDar Tools](https://nidartools.com/unit-converter/)
+- [Free Word & Character Counter Online](https://nidartools.com/word-counter/)
+- [Free Word to PDF Converter Online](https://nidartools.com/word-to-pdf/)
+
+## Guides & Info
 - [User Guide](https://nidartools.com/user-guide/)
-- [NamoCrux](https://nidartools.com/namocrux/)
+- [Blog](https://nidartools.com/blog/)
+- [FAQ](https://nidartools.com/faq/)
+- [Privacy Policy](https://nidartools.com/privacy-policy/)
