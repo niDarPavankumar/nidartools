@@ -48,3 +48,8 @@
 /go/au-card https://linksredirect.com/?cid=341351&source=api&url=https%3A%2F%2Fcconboarding.au.bank.in%2Fauccself%2F 302
 /go/axis-card https://linksredirect.com/?cid=341351&source=api&url=https%3A%2F%2Fweb.axis.bank.in%2FDigitalChannel%2FWebForm%2F 302
 /go/bob-card https://linksredirect.com/?cid=341351&source=api&url=https%3A%2F%2Fmycard.bobcard.tech%2F 302
+
+# GSC 404 cleanup
+/user-guide.html /user-guide/ 301
+/suppot /support/ 301
+/suppot/ /support/ 301
