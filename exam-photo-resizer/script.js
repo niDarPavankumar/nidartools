@@ -26,3 +26,16 @@ let lo=.05,hi=.95,best=null;for(let i=0;i<10;i++){const q=(lo+hi)/2;const blob=a
 function useFile(f){if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){setStatus('Choose a JPG, PNG or WebP image.',true);return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);const img=new Image();img.onload=()=>{image=img;$('filePrompt').textContent=f.name;render()};img.onerror=()=>setStatus('This image could not be opened.',true);img.src=objectUrl}
 file.addEventListener('change',()=>useFile(file.files[0]));$('preset').addEventListener('change',applyPreset);document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{kind=btn.dataset.kind;document.querySelectorAll('.tab').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});$('filePrompt').textContent=image?'Image selected':`Choose or drop your ${kind==='thumb'?'thumb impression':kind}`;applyPreset()}));['width','height','minKb','maxKb','nameText','dateText'].forEach(id=>$(id).addEventListener('input',render));$('stamp').addEventListener('change',()=>{$('stampFields').hidden=!$('stamp').checked;render()});const drop=document.querySelector('.drop');['dragover','dragenter'].forEach(e=>drop.addEventListener(e,event=>{event.preventDefault();drop.style.background='#eaf6ec'}));['dragleave','drop'].forEach(e=>drop.addEventListener(e,event=>{event.preventDefault();drop.style.background=''}));drop.addEventListener('drop',event=>useFile(event.dataTransfer.files[0]));
 })();
+(function(){
+  const p = document.getElementById('preset');
+  const dp = document.body.dataset.defaultPreset;
+  const dk = document.body.dataset.defaultKind;
+  if (dp && p && p.querySelector(`option[value="${dp}"]`)) {
+    p.value = dp;
+    p.dispatchEvent(new Event('change'));
+  }
+  if (dk) {
+    const t = document.querySelector(`.tab[data-kind="${dk}"]`);
+    if (t) t.click();
+  }
+})();

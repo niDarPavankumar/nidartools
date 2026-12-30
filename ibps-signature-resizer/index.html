@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IBPS Signature & Photo Resizer Free (10KB–20KB)</title>
+  <meta name="description" content="Resize IBPS PO, Clerk, RRB, SBI & RBI signature (140x60, 10–20KB), photo, left thumb impression & handwritten declaration free with zero upload.">
+  <link rel="canonical" href="https://nidartools.com/ibps-signature-resizer/">
+  <link rel="icon" href="/assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/common.min.css?v=20261226" data-nidar-common-css="true">
+  <link rel="stylesheet" href="/exam-photo-resizer/style.css">
+
+    <!-- Open Graph & Twitter Card (auto-synced) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="niDar Tools">
+    <meta property="og:title" content="IBPS Signature &amp; Photo Resizer Free (10KB–20KB)">
+    <meta property="og:description" content="Resize IBPS PO, Clerk, RRB, SBI &amp; RBI signature (140x60, 10–20KB), photo, left thumb impression &amp; handwritten declaration free with zero upload.">
+    <meta property="og:url" content="https://nidartools.com/ibps-signature-resizer/">
+    <meta property="og:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IBPS Signature &amp; Photo Resizer Free (10KB–20KB)">
+    <meta name="twitter:description" content="Resize IBPS PO, Clerk, RRB, SBI &amp; RBI signature (140x60, 10–20KB), photo, left thumb impression &amp; handwritten declaration free with zero upload.">
+    <meta name="twitter:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+</head>
+<body data-default-preset="bank" data-default-kind="signature">
+<div id="site-header"></div>
+<main class="exam-tool">
+  <section class="hero">
+    <span class="eyebrow">🏦 IBPS PO / Clerk / RRB / SBI / RBI</span>
+    <h1>IBPS Signature & Photo Resizer</h1>
+    <p>Quickly fit your banking exam signature, passport photo, thumb impression, and handwritten declaration into exact pixel and KB limits locally on your device.</p>
+    <span class="privacy">🔒 100% private — stays on your device</span>
+  </section>
+  <section class="panel" aria-label="Exam image resizer">
+    <div class="preset-row">
+      <label for="preset">Exam preset</label>
+      <select id="preset">
+        <option value="custom">Custom</option><option value="ssc">SSC (CGL/CHSL/MTS/GD)</option><option value="upsc">UPSC</option>
+        <option value="bank">Banking (IBPS/SBI/RBI/LIC)</option><option value="railway">Railway (RRB)</option><option value="neet">NEET UG</option>
+        <option value="jee">JEE Main</option><option value="cuet">CUET</option><option value="ctet">CTET</option><option value="defence">Defence (NDA/CDS)</option>
+        <option value="mpsc">MPSC</option><option value="police">Police Bharti</option>
+      </select>
+      <p class="notice">Default preset values are editable starting points. Always verify exact pixels and KB limits in your latest official notification.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Image type">
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="photo">Photo</button>
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-kind="signature">Signature</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="thumb">Thumb Impression</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-kind="declaration">Declaration</button>
+    </div>
+    <div class="controls">
+      <label class="drop" for="file"><span class="drop-icon">＋</span><strong id="filePrompt">Choose or drop your signature</strong><small>JPG, PNG or WebP · never uploaded to any server</small><input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="fields">
+        <div><label for="width">Width (px)</label><input id="width" type="number" min="1" value="200"></div>
+        <div><label for="height">Height (px)</label><input id="height" type="number" min="1" value="230"></div>
+        <div><label for="minKb">Min size (KB)</label><input id="minKb" type="number" min="1" value="20"></div>
+        <div><label for="maxKb">Max size (KB)</label><input id="maxKb" type="number" min="1" value="50"></div>
+      </div>
+      <label class="toggle"><input id="stamp" type="checkbox"> Add Name &amp; Date on Photo</label>
+      <div class="stamp-fields" id="stampFields" hidden><label for="nameText">Name text</label><input id="nameText" type="text" placeholder="Your full name"><label for="dateText">Date text</label><input id="dateText" type="text" placeholder="DD/MM/YYYY"></div>
+      <p id="status" class="status" role="status">Choose an image to start.</p>
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="preview"><img id="preview" alt="Resized exam image preview"></div>
+      <div class="result-info"><strong id="resultTitle">Ready to download</strong><span id="resultDimensions"></span><span id="resultSize"></span><p id="sizeNote"></p><a id="download" class="download" download="ibps-signature-resizer.jpg">Download JPEG</a></div>
+    </div>
+  </section>
+  <section class="below">
+    <h2>Banking exam signature &amp; document resizing made easy</h2>
+    <p>Online portals for IBPS PO, IBPS Clerk, IBPS RRB, SBI, RBI, and LIC exams strictly validate pixel size and file weight for four separate uploads: <strong>Signature</strong>, <strong>Photograph</strong>, <strong>Left Thumb Impression</strong>, and <strong>Handwritten Declaration</strong>. This page opens directly on the Banking <strong>Signature</strong> preset (<strong>140 × 60 px, 10 KB – 20 KB</strong>) so you can fix rejected uploads immediately.</p>
+    <h2>Best practices for a clean IBPS signature</h2>
+    <p>Sign in black ink on crisp, unlined white paper before scanning or photographing in bright, even light. Avoid shadows across the strokes, crop tightly around the signature, and avoid signing in ALL CAPITAL letters because banking exam notifications typically reject capital-letter signatures. Use the tabs above to switch between <strong>Signature</strong>, <strong>Photo</strong>, <strong>Thumb Impression</strong>, and <strong>Declaration</strong> — all four presets update automatically.</p>
+    <h2>100% browser privacy</h2>
+    <p>Signatures and thumb impressions are sensitive personal data. Because resizing and JPEG compression happen strictly on your own phone or computer, no image is ever uploaded to or stored on an external server.</p>
+    <div class="cta" style="margin-top:16px;flex-wrap:wrap;gap:10px;">
+      <strong>Other exam tools:</strong>
+      <span><a href="/exam-photo-resizer/">All Exam Presets</a> · <a href="/upsc-photo-resizer/">UPSC Photo Resizer</a> · <a href="/mpsc-photo-size-maker/">MPSC Photo Size Maker</a> · <a href="/age-calculator/">Age Calculator →</a></span>
+    </div>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is the standard IBPS signature size?</summary><p>Most IBPS, SBI, and RBI forms start around 140 × 60 pixels and 10 KB to 20 KB in JPG/JPEG format. Always double-check the exact limit in your current exam notification.</p></details>
+    <details><summary>Can I also resize IBPS handwritten declaration and thumb impression here?</summary><p>Yes. Use the 'Thumb Impression' and 'Declaration' tabs above to switch to their editable banking presets right away.</p></details>
+    <details><summary>Should I sign in black or blue ink for IBPS?</summary><p>Most IBPS notifications ask for black ink on white paper without shadows or ruled lines.</p></details>
+    <details><summary>Does this tool store my signature or thumb impression?</summary><p>No. Processing takes place completely inside your web browser, so your signature never leaves your device.</p></details>
+    <details><summary>How do I fix a signature that looks blurry after resizing?</summary><p>Start with a high-contrast, tightly cropped photo of your signature taken in good daylight before resizing it down to 140 × 60 px.</p></details>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/common.js?v=20261226"></script>
+<script src="/exam-photo-resizer/script.js?v=20261230"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the standard IBPS signature size?", "acceptedAnswer": {"@type": "Answer", "text": "Most IBPS, SBI, and RBI forms start around 140 × 60 pixels and 10 KB to 20 KB in JPG/JPEG format. Always double-check the exact limit in your current exam notification."}}, {"@type": "Question", "name": "Can I also resize IBPS handwritten declaration and thumb impression here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the 'Thumb Impression' and 'Declaration' tabs above to switch to their editable banking presets right away."}}, {"@type": "Question", "name": "Should I sign in black or blue ink for IBPS?", "acceptedAnswer": {"@type": "Answer", "text": "Most IBPS notifications ask for black ink on white paper without shadows or ruled lines."}}, {"@type": "Question", "name": "Does this tool store my signature or thumb impression?", "acceptedAnswer": {"@type": "Answer", "text": "No. Processing takes place completely inside your web browser, so your signature never leaves your device."}}, {"@type": "Question", "name": "How do I fix a signature that looks blurry after resizing?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a high-contrast, tightly cropped photo of your signature taken in good daylight before resizing it down to 140 × 60 px."}}]}</script>
+</body></html>

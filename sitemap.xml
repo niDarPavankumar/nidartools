@@ -104,4 +104,9 @@
   <url><loc>https://nidartools.com/image-tools/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/pdf-tools/</loc><priority>0.85</priority></url>
   <url><loc>https://nidartools.com/text-tools/</loc><priority>0.85</priority></url>
+
+  <!-- Category Hubs (auto-synced) -->
+  <url><loc>https://nidartools.com/ibps-signature-resizer/</loc><priority>0.80</priority></url>
+  <url><loc>https://nidartools.com/mpsc-photo-size-maker/</loc><priority>0.80</priority></url>
+  <url><loc>https://nidartools.com/upsc-photo-resizer/</loc><priority>0.80</priority></url>
 </urlset>
