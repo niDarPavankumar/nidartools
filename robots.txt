@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 # Block internal content folders, APIs, and broken paths from being crawled
+Allow: /content/image-resizer/
 Disallow: /content/
 Disallow: /*/content/
 Disallow: /api/
