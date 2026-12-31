@@ -7,10 +7,10 @@
 /* ---------- Design Tokens ---------- */
 
 .gst-page {
-    --nc-accent: #00b894;
-    --nc-accent-dark: #008f76;
-    --nc-accent-soft: rgba(0, 184, 148, 0.12);
-    --nc-accent-border: rgba(0, 184, 148, 0.28);
+    --nc-accent: #0F766E;
+    --nc-accent-dark: #115E59;
+    --nc-accent-soft: rgba(15, 118, 110, 0.12);
+    --nc-accent-border: rgba(15, 118, 110, 0.28);
     --nc-page-bg: #effcf8;
     --nc-surface: rgba(255, 255, 255, 0.82);
     --nc-surface-solid: #ffffff;
@@ -27,7 +27,7 @@
     padding: 0 20px 70px;
     color: var(--nc-text);
     background:
-        radial-gradient(circle at 8% 8%, rgba(0, 184, 148, 0.10), transparent 28%),
+        radial-gradient(circle at 8% 8%, rgba(15, 118, 110, 0.10), transparent 28%),
         radial-gradient(circle at 92% 22%, rgba(83, 185, 255, 0.08), transparent 26%),
         linear-gradient(180deg, var(--nc-page-bg), var(--nc-page-bg));
 }
@@ -60,7 +60,7 @@
 .hero-glow-one {
     top: 20px;
     left: 5%;
-    background: rgba(0, 184, 148, 0.24);
+    background: rgba(15, 118, 110, 0.24);
 }
 
 .hero-glow-two {
@@ -176,7 +176,7 @@
     background: linear-gradient(135deg, var(--nc-accent), var(--nc-accent-dark));
     color: #ffffff;
     font-size: 1.4rem;
-    box-shadow: 0 10px 25px rgba(0, 184, 148, 0.22);
+    box-shadow: 0 10px 25px rgba(15, 118, 110, 0.22);
 }
 
 .section-kicker {
@@ -393,13 +393,13 @@
     font-size: 1rem;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(0, 184, 148, 0.24);
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.24);
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .generate-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 32px rgba(0, 184, 148, 0.30);
+    box-shadow: 0 16px 32px rgba(15, 118, 110, 0.30);
     filter: brightness(1.03);
 }
 

@@ -1,0 +1,311 @@
+/* =========================================================
+   niDar Tools — Shared NamoCrux Calculator Theme
+   Matches NamoCrux & GST Calculator with WCAG-safe Deep Teal (#0F766E)
+   100% mobile-first, zero horizontal overflow
+   ========================================================= */
+
+:root {
+    --nc-accent: #0F766E;
+    --nc-accent-dark: #115E59;
+    --nc-accent-soft: rgba(15, 118, 110, 0.10);
+    --nc-accent-border: rgba(15, 118, 110, 0.24);
+    --nc-page-bg: #effcf8;
+    --nc-surface: rgba(255, 255, 255, 0.90);
+    --nc-surface-solid: #ffffff;
+    --nc-text: #13221f;
+    --nc-muted: #526662;
+    --nc-border: rgba(15, 118, 110, 0.14);
+    --nc-shadow: 0 18px 50px rgba(15, 118, 110, 0.11);
+    --nc-radius: 24px;
+    --nc-radius-small: 14px;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+    background:
+        radial-gradient(circle at 8% 6%, rgba(15, 118, 110, 0.10), transparent 30%),
+        radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.08), transparent 28%),
+        linear-gradient(180deg, #effcf8 0%, #f8fafc 100%) !important;
+    color: var(--nc-text) !important;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.tool-main-container,
+.pro-container {
+    width: min(100%, 1080px) !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: clamp(22px, 4vw, 44px) clamp(14px, 3vw, 22px) 48px !important;
+    box-sizing: border-box;
+}
+
+.tool-header,
+.hero-section {
+    max-width: 760px;
+    margin: 0 auto 28px !important;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.tool-header h1,
+.hero-section h1 {
+    margin: 0 0 10px !important;
+    color: #0F172A !important;
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.75rem, 5vw, 2.7rem) !important;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.tool-header p,
+.hero-section p {
+    margin: 0 auto !important;
+    color: var(--nc-muted) !important;
+    font-size: clamp(0.95rem, 2.2vw, 1.06rem);
+    line-height: 1.6;
+}
+
+/* Warm frosted NamoCrux cards */
+.calculator-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important;
+    gap: clamp(16px, 2.5vw, 24px) !important;
+    align-items: start;
+    width: 100% !important;
+    margin-bottom: 24px;
+}
+
+.calculator-grid > *,
+.input-section,
+.result-section,
+.calculator-card,
+.workspace-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tool-main-container .card,
+.pro-container .calculator-card,
+.pro-container .workspace-card,
+.tool-main-container .workspace-card {
+    background: var(--nc-surface) !important;
+    border: 1px solid var(--nc-border) !important;
+    border-radius: var(--nc-radius) !important;
+    padding: clamp(20px, 4vw, 30px) !important;
+    box-shadow: var(--nc-shadow), inset 0 1px 0 #ffffff !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Crisp NamoCrux form controls */
+.input-group {
+    margin-bottom: 16px !important;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px !important;
+    color: #0F172A !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+}
+
+.input-group input,
+.input-group select {
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 11px 14px !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: var(--nc-radius-small) !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 1rem !important;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: var(--nc-accent) !important;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14) !important;
+}
+
+/* Unified glossy Deep Teal button */
+.nidar-primary-btn,
+.btn-calculate,
+.nt-btn-primary,
+.nc-cta-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px 20px !important;
+    border: 1px solid rgba(17, 94, 89, 0.25) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 55%), #0F766E !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.42), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.nidar-primary-btn:hover,
+.btn-calculate:hover,
+.nt-btn-primary:hover,
+.nc-cta-btn:hover {
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 55%), #115E59 !important;
+    transform: translateY(-2px);
+}
+
+/* Results & summary cards */
+.summary-boxes {
+    margin-bottom: 18px !important;
+}
+
+.summary-box {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    text-align: center;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.summary-box.primary {
+    background: linear-gradient(135deg, #ECFDF5, #F0FDFA) !important;
+    border: 1px solid rgba(15, 118, 110, 0.28) !important;
+}
+
+.summary-box h3,
+.summary-box h4 {
+    margin: 0 0 6px !important;
+    color: #475569 !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+}
+
+.amount {
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem) !important;
+    font-weight: 800 !important;
+    color: #0F766E !important;
+}
+
+.sub-amount {
+    font-size: clamp(1.15rem, 3.2vw, 1.45rem) !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+}
+
+.text-success {
+    color: #059669 !important;
+}
+
+.summary-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+.results-section {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #F0FDFA, #F8FAFC);
+    border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.result-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    color: #334155;
+    font-weight: 600;
+}
+
+.result-item span {
+    color: #0F172A;
+    font-weight: 800;
+}
+
+.fire-target {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ECFDF5, #CCFBF1);
+    border: 1px solid rgba(15, 118, 110, 0.26);
+    text-align: center;
+}
+
+.fire-target h3 { margin: 0 0 8px; color: #115E59; }
+.fire-target p { margin: 0 0 10px; color: #334155; }
+.fire-target h2 { margin: 0; color: #0F766E; font-size: clamp(1.5rem, 4.5vw, 2.2rem); }
+
+.chart-container {
+    position: relative;
+    height: 280px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.genius-platform-section {
+    text-align: center;
+    background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%) !important;
+    border: 1px solid rgba(15, 118, 110, 0.2) !important;
+    border-radius: 22px !important;
+    padding: clamp(22px, 4vw, 32px) !important;
+    margin-top: 20px;
+}
+.genius-platform-section h2 { margin: 0 0 8px; color: #0F172A; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.genius-platform-section p { margin: 0 auto 18px; max-width: 600px; color: #475569; font-size: 0.96rem; }
+.genius-action { display: flex; justify-content: center; }
+.genius-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: #0F766E !important;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.4);
+}
+
+/* Mobile-first breakpoints */
+@media (max-width: 820px) {
+    .calculator-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .chart-container {
+        height: 250px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .tool-main-container .card,
+    .pro-container .calculator-card,
+    .pro-container .workspace-card {
+        padding: 18px 14px !important;
+        border-radius: 18px !important;
+    }
+}
