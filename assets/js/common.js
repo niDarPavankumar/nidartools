@@ -198,7 +198,12 @@
             ['Base64 Encoder/Decoder', '/base64-encoder-decoder/'],
             ['Password Generator', '/password-generator/'],
             ['ATS Resume Checker', '/ats-checker/'],
-            ['NamoCrux – AI Name Generator', '/namocrux/']
+            ['NamoCrux – AI Name Generator', '/namocrux/'],
+            ['SEO Audit Tool', '/seo-audit-tool/'],
+            ['Exam Photo Resizer', '/exam-photo-resizer/'],
+            ['UPSC Photo Resizer', '/upsc-photo-resizer/'],
+            ['IBPS Signature Resizer', '/ibps-signature-resizer/'],
+            ['MPSC Photo Size Maker', '/mpsc-photo-size-maker/']
         ];
 
         function showResults(query) {
