@@ -35,7 +35,7 @@
         const link = document.createElement('link');
 
         link.rel = 'stylesheet';
-        link.href = '/assets/css/common.min.css?v=20261226';
+        link.href = '/assets/css/common.min.css?v=20261231';
         link.dataset.nidarCommonCss = 'true';
 
         document.head.appendChild(link);

@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-  --primary: #2e7d32;
+  --primary: #0F766E;
   --primary-dark: #1b5e20;
   --primary-light: #e8f5e9;
   --accent: #43a047;
@@ -14,7 +14,7 @@
   --muted: #66736b;
   --border: #dfe7e1;
 
-  --success: #2e7d32;
+  --success: #0F766E;
   --danger: #d32f2f;
 
   --shadow: 0 12px 35px rgba(30, 60, 40, 0.08);

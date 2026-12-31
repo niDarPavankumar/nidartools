@@ -8,13 +8,13 @@
   --card-bg: #1e293b; /* Darker Card Background */
   --text-color: #f8fafc; /* White Text */
   --text-muted: #94a3b8; /* Light Gray Text */
-  --primary: #0d9488; /* Mint Green / Teal */
+  --primary:#0F766E; /* Mint Green / Teal */
   --primary-hover: #0f766e;
   --border-color: rgba(51, 65, 85, 0.8); /* Dark Border */
   --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
   --card-hover-translate: -6px;
   --radius: 16px;
-  --/* PageSpeed Fix */
+  /* PageSpeed Fix */
 }
 
 /* ---------- Senior / High Contrast Theme Overrides ---------- */
