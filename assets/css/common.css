@@ -1541,3 +1541,34 @@ body > #site-footer { flex: 0 0 auto; min-height: 0 !important; }
     --cat-ai: #D97706;
     --cat-ai-bg: #FFFBEB;
 }
+
+/* === Static Zero-Flash Light Theme Base (moved from common.js) === */
+html, body {
+    background: linear-gradient(180deg, #e6f7f1 0%, #f4fbf8 38%, #f8fafc 100%) !important;
+    color: #0F172A !important;
+}
+.workspace-card, .tool-card, .calculator-card, .card, .box,
+.step-card, .feature-card, .info-card, .result-card, .stat-card,
+.seo-guide-card, .guide-card, .content-card {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+}
+button.secondary-btn, button.btn-secondary, button.reset-btn, button.clear-btn,
+.btn-outline, .btn-light, a.btn-secondary {
+    background: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+}
+button.primary-btn, button.btn-primary, button.select-btn, button.download-btn,
+button.calculate-btn, button.generate-btn, button.convert-btn, .btn-success {
+    color: #FFFFFF;
+}
+
