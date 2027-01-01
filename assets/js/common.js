@@ -206,6 +206,8 @@
             ['MPSC Photo Size Maker', '/mpsc-photo-size-maker/'],
             ['Finance Blog', '/blog/'],
             ['Hardware Blog / Tech Guide (हार्डवेअर गाईड)', '/hardware-blog/'],
+            ['New Tech & Inventions Guide (नवीन तंत्रज्ञान व शोध)', '/hardware-blog/new-tech-inventions-awareness-guide/'],
+            ['Write for Us — Tech Blog (लेखक व्हा)', '/hardware-blog/write-for-us/'],
             ['Budget Laptop Guide (बजेट लॅपटॉप गाईड)', '/hardware-blog/best-budget-laptop-guide/'],
             ['USB-C Cable & GaN Fast Charger Guide (चार्जर गाईड)', '/hardware-blog/usb-c-cable-fast-charger-guide/'],
             ['Keyboard & Mouse Buying Guide (कीबोर्ड व माऊस)', '/hardware-blog/keyboard-mouse-buying-guide/'],

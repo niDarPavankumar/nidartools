@@ -1,23 +1,58 @@
 /**
- * niDar Tools — Hardware Blog & Cuelinks Central Configuration
- * ============================================================
- * येथे फक्त तुमचे खरे Cuelinks Link Kit / Deep Link URLs आणि Sub-ID अपडेट करा.
- * सर्व ब्लॉग पेजेस व खरेदी बटणे (rel="noopener noreferrer nofollow sponsored")
- * आपोआप या एकाच फाइलवरून अपडेट होतात.
+ * niDar Tools — Global Tech, Inventions & Hardware Blog Configuration
+ * ====================================================================
+ * एकाच मध्यवर्ती फाइलमधून खालील सर्व गोष्टी सहज अपडेट करा:
+ * 1) नवीन तंत्रज्ञान / इनोव्हेशन / हार्डवेअर ब्लॉग लेख (articles)
+ * 2) Cuelinks अ‍ॅफिलिएट स्टोअर व प्रॉडक्ट लिंक्स (cuelinksReady, stores, recommendations)
+ * 3) कमेंट्स सेटिंग्ज — Giscus (GitHub Discussions) किंवा Moderated Email/WhatsApp फॉर्म
+ * 4) मंजूर केलेल्या वाचकांच्या कमेंट्स (approvedComments)
  *
  * महत्त्वाचे:
- * 1) लिंक क्लोकिंग किंवा अनोळखी शॉर्टनर्स वापरू नका — थेट Cuelinks लिंक्स वापरा.
- * 2) खालील placeholder लिंक्स तुमच्या Cuelinks Dashboard मधील Link Kit मधून
- *    काढलेल्या खऱ्या अ‍ॅफिलिएट लिंक्सने बदला आणि `isPlaceholder: false` करा.
- * 3) कमिशन दर हे अंदाजे आहेत; तुमच्या Cuelinks डॅशबोर्डनुसार ते बदलू शकतात.
+ * - खरेदी बंधनकारक नाही; हा ब्लॉग संपूर्ण भारत व जगभरातील वाचकांच्या जागरूकतेसाठी आहे.
+ * - कॅटेगरीनुसार Cuelinks लिंक्स तयार झाल्यावर `customUrl` मध्ये पेस्ट करा आणि `isPlaceholder: false` करा.
+ * - लिंक क्लोकिंग किंवा अनोळखी शॉर्टनर्स वापरू नका — थेट Cuelinks लिंक्स वापरा.
  */
 
 window.NIDAR_CUELINKS_CONFIG = {
     publisherId: "341351",
-    defaultSubId: "nidar_hw_blog",
-    disclosureShort: "#ad • #affiliatelink — या पेजवर काही Cuelinks अ‍ॅफिलिएट लिंक्स आहेत. तुम्ही खरेदी केल्यास तुम्हाला कोणताही अतिरिक्त खर्च न येता niDar Tools ला थोडे कमिशन मिळू शकते.",
+    defaultSubId: "nidar_tech_blog",
+    cuelinksReady: false, // कॅटेगरीनुसार खऱ्या Link Kit लिंक्स टाकल्यावर true करा
 
-    /* सर्व 6 Cuelinks कॅम्पेन स्टोअर्स */
+    contact: {
+        email: "nidarmarketingandservices@gmail.com",
+        whatsappNumber: "918956681474",
+        siteName: "niDar Tech & Hardware Blog"
+    },
+
+    disclosureShort: "#ad • #affiliatelink — या ब्लॉगचे मुख्य उद्दिष्ट तंत्रज्ञान जागरूकता आहे; खरेदी पूर्णपणे ऐच्छिक आहे. काही संदर्भ लिंक्स Cuelinks अ‍ॅफिलिएट आहेत ज्यावरून तुम्हाला कोणताही अतिरिक्त खर्च न येता वेबसाइटच्या विकासास मदत होऊ शकते.",
+
+    /* कमेंट्स व्यवस्था (Comments):
+     * Giscus सुरू करण्यासाठी GitHub रिपोमध्ये Discussions Enable करा,
+     * giscus.app वरून repoId व categoryId घ्या आणि खालील enabled: true करा.
+     * तोपर्यंत वाचकांना सुरक्षित Moderated Comment Form (Email / WhatsApp) दिसेल.
+     */
+    comments: {
+        giscus: {
+            enabled: false,
+            repo: "niDarPavankumar/nidartools",
+            repoId: "",
+            category: "General",
+            categoryId: "",
+            mapping: "pathname",
+            theme: "light",
+            lang: "en"
+        }
+    },
+
+    /* रिव्ह्यू करून मंजूर केलेल्या कमेंट्स येथे जोडा (slug नुसार) — बनावट कमेंट्स टाकू नका */
+    approvedComments: {
+        // उदाहरण:
+        // "new-tech-inventions-awareness-guide": [
+        //     { author: "नाव", location: "शहर/देश", date: "2027-01-05", text: "वाचकाचा खरा अभिप्राय..." }
+        // ]
+    },
+
+    /* सर्व 6 Cuelinks कॅम्पेन स्टोअर्स (अंदाजे कमिशन दर — डॅशबोर्डनुसार बदलू शकतात) */
     stores: {
         boat: {
             name: "boAt",
@@ -65,7 +100,8 @@ window.NIDAR_CUELINKS_CONFIG = {
 
     /* कॅटेगरी फिल्टर टॅब्स */
     categories: [
-        { id: "all", label: "सर्व गाईड्स (All)" },
+        { id: "all", label: "सर्व लेख (All)" },
+        { id: "inventions", label: "🚀 नवीन तंत्रज्ञान व शोध" },
         { id: "laptop", label: "💻 लॅपटॉप" },
         { id: "power-cable", label: "🔌 USB-C व चार्जर" },
         { id: "keyboard-mouse", label: "⌨️ कीबोर्ड व माऊस" },
@@ -74,8 +110,20 @@ window.NIDAR_CUELINKS_CONFIG = {
         { id: "ups-surge", label: "🛡️ UPS व सर्ज प्रोटेक्टर" }
     ],
 
-    /* हब पेजवरील लेखांची यादी — नवीन लेख जोडताना येथे 1 ऑब्जेक्ट जोडा */
+    /* हब पेजवरील लेखांची यादी — नवीन लेख जोडताना येथे किंवा `scripts/new_blog_post.py` वापरून 1 ऑब्जेक्ट जोडा */
     articles: [
+        {
+            slug: "new-tech-inventions-awareness-guide",
+            url: "/hardware-blog/new-tech-inventions-awareness-guide/",
+            category: "inventions",
+            tag: "🚀 नवीन तंत्रज्ञान व शोध",
+            budget: "ज्ञान व जागरूकता • Global",
+            title: "नवीन तंत्रज्ञान व शोध (2026–27): AI, क्लीन एनर्जी, सुरक्षित चार्जिंग व भारतातील डिजिटल संधी",
+            summary: "GaN पॉवर, ऑन-डिव्हाइस AI, राइट-टू-रिपेअर, UPI/डिजिटल सुरक्षा आणि जागतिक स्तरावरील नवे शोध सोप्या भाषेत (Marathi + English Summary). खरेदी नव्हे तर जागरूकतेसाठी विशेष लेख.",
+            keywords: "new technology invention innovation शोध नवीन तंत्रज्ञान ai gan clean energy solar repair right to repair india global awareness future tech",
+            readTime: "6 मिनिटे वाचन",
+            criteria: ["Awareness First", "MR + EN Summary", "Global Topic"]
+        },
         {
             slug: "best-budget-laptop-guide",
             url: "/hardware-blog/best-budget-laptop-guide/",
@@ -140,7 +188,7 @@ window.NIDAR_CUELINKS_CONFIG = {
             slug: "surge-protector-ups-guide",
             url: "/hardware-blog/surge-protector-ups-guide/",
             category: "ups-surge",
-            tag: "🛡️ सर्ज प्रोटेक्टर व UPS",
+            tag: "🛡️ UPS व सर्ज प्रोटेक्टर",
             budget: "₹450 – ₹5,500",
             title: "सर्ज प्रोटेक्टर (Spike Guard) आणि UPS बॅकअप गाईड: वीज गेली तरी डेटा सुरक्षित",
             summary: "पावसाळ्यातील व्होल्टेज फ्लक्चुएशन, वीज जाणे आणि पॉवर सर्जपासून डेस्कटॉप, लॅपटॉप, राउटर आणि CCTV चे रक्षण कसे करावे?",
@@ -150,7 +198,7 @@ window.NIDAR_CUELINKS_CONFIG = {
         }
     ],
 
-    /* प्रत्येक लेखासाठी Cuelinks अ‍ॅफिलिएट खरेदी बटणे (येथे खरे deep links टाका) */
+    /* पर्यायी संदर्भ लिंक्स (Cuelinks Link Kit मधून तयार झाल्यावर customUrl येथे टाका) */
     recommendations: {
         "best-budget-laptop-guide": [
             {
@@ -161,7 +209,7 @@ window.NIDAR_CUELINKS_CONFIG = {
                 badge: "विश्वसनीय ब्रँड",
                 storeKey: "dell",
                 subId: "hw_laptop_dell",
-                customUrl: "" // Link Kit मधून मिळालेली खरी Cuelinks लिंक येथे पेस्ट करा
+                customUrl: ""
             },
             {
                 title: "बजेट कोडिंग व Tally लॅपटॉप (HP / Lenovo / Asus)",

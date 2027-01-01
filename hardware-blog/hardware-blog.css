@@ -886,3 +886,227 @@
         width: 100%;
     }
 }
+
+/* Global Awareness & Contributor Banner */
+.hw-awareness-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--hw-brand-border);
+    box-shadow: var(--hw-shadow);
+}
+
+.hw-awareness-banner h2 {
+    margin: 0 0 6px;
+    font-size: 1.24rem;
+    color: var(--hw-brand-hover);
+}
+
+.hw-awareness-banner p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--hw-muted);
+    max-width: 660px;
+}
+
+.hw-awareness-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hw-awareness-actions .hw-btn {
+    width: auto;
+    white-space: nowrap;
+}
+
+/* English / Global Summary Callout */
+.hw-global-summary {
+    background: #F1F5F9;
+    border-left: 4px solid var(--hw-brand);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0 18px;
+    font-size: 0.93rem;
+    color: #1E293B;
+}
+
+.hw-global-summary strong {
+    display: block;
+    color: var(--hw-brand-hover);
+    margin-bottom: 4px;
+}
+
+/* Comments & Discussion Section */
+.hw-comments-card {
+    background: var(--hw-surface);
+    border: 1px solid var(--hw-border);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 22px 0;
+    box-shadow: var(--hw-shadow);
+}
+
+.hw-comments-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    color: var(--hw-text);
+}
+
+.hw-comments-sub {
+    margin: 0 0 16px;
+    font-size: 0.91rem;
+    color: var(--hw-muted);
+}
+
+.hw-comment-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.hw-comment-item {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--hw-bg);
+    border: 1px solid var(--hw-border);
+}
+
+.hw-comment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--hw-muted);
+    margin-bottom: 5px;
+}
+
+.hw-comment-meta strong {
+    color: var(--hw-brand-hover);
+}
+
+.hw-comment-item p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--hw-text);
+}
+
+.hw-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.hw-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.hw-field label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--hw-text);
+}
+
+.hw-field input,
+.hw-field select,
+.hw-field textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--hw-border);
+    background: var(--hw-bg);
+    color: var(--hw-text);
+    font: inherit;
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hw-field input:focus,
+.hw-field select:focus,
+.hw-field textarea:focus {
+    border-color: var(--hw-brand);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.hw-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.hw-form-actions .hw-btn {
+    width: auto;
+}
+
+.hw-status-msg {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.hw-status-msg.is-ok {
+    background: var(--hw-good-bg);
+    border: 1px solid var(--hw-good-border);
+    color: var(--hw-good-text);
+}
+
+.hw-status-msg.is-err {
+    background: var(--hw-bad-bg);
+    border: 1px solid var(--hw-bad-border);
+    color: var(--hw-bad-text);
+}
+
+.hw-contrib-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--hw-surface-tint);
+    border: 1px dashed var(--hw-brand-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.hw-draft-preview {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .hw-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .hw-awareness-actions,
+    .hw-awareness-actions .hw-btn,
+    .hw-form-actions .hw-btn {
+        width: 100%;
+    }
+    .hw-comments-card {
+        padding: 18px 16px;
+    }
+}
