@@ -1572,3 +1572,45 @@ button.calculate-btn, button.generate-btn, button.convert-btn, .btn-success {
     color: #FFFFFF;
 }
 
+/* Header dropdown alignment fix: keep Tools mega-menu centered & More compact */
+@media (min-width: 901px) {
+    #site-header .nidar-navbar {
+        position: relative;
+    }
+    #site-header .nidar-nav-dropdown:not(.nidar-more-dropdown) {
+        position: static;
+    }
+    #site-header .nidar-nav-dropdown:not(.nidar-more-dropdown) > .nidar-dropdown-menu {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(1040px, calc(100vw - 32px));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #site-header .nidar-more-dropdown {
+        position: relative;
+    }
+    #site-header .nidar-more-dropdown > .nidar-dropdown-menu {
+        left: auto;
+        right: 0;
+        transform: none;
+        width: 240px;
+        max-width: calc(100vw - 24px);
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+@media (max-width: 900px) {
+    #site-header .nidar-header-actions {
+        margin-left: auto;
+    }
+    #site-header .nidar-nav-dropdown > .nidar-dropdown-menu,
+    #site-header .nidar-more-dropdown > .nidar-dropdown-menu {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: none;
+        grid-template-columns: 1fr;
+    }
+}
+
