@@ -216,5 +216,119 @@
                 node.classList.add("is-visible");
             });
         }
+
+        /* -------------------------------------------------------
+         * 5. Mobile Normal-Mode Auto-Sliding Cards (with Smart Pause)
+         * ------------------------------------------------------- */
+        function setupMobileAutoSlide(trackSelector, intervalMs, showDots) {
+            var track = document.querySelector(trackSelector);
+            if (!track || prefersReduced) {
+                return;
+            }
+            var userPaused = false;
+            var tempPausedUntil = 0;
+            var dotsWrap = null;
+            var dots = [];
+            var toggleBtn = null;
+
+            function getVisibleSlides() {
+                return Array.prototype.slice.call(track.children).filter(function (el) {
+                    return el.matches("a") && !el.hidden;
+                });
+            }
+
+            if (showDots) {
+                var bar = document.createElement("div");
+                bar.className = "hs-autoslide-bar";
+                dotsWrap = document.createElement("div");
+                dotsWrap.className = "hs-slide-dots";
+                toggleBtn = document.createElement("button");
+                toggleBtn.type = "button";
+                toggleBtn.className = "hs-slide-toggle";
+                toggleBtn.textContent = "⏸ Auto";
+                toggleBtn.setAttribute("aria-label", "Pause auto-sliding cards");
+                toggleBtn.addEventListener("click", function () {
+                    userPaused = !userPaused;
+                    toggleBtn.textContent = userPaused ? "▶ Play" : "⏸ Auto";
+                    toggleBtn.setAttribute("aria-label", userPaused ? "Resume auto-sliding cards" : "Pause auto-sliding cards");
+                });
+                bar.appendChild(dotsWrap);
+                bar.appendChild(toggleBtn);
+                track.parentNode.insertBefore(bar, track.nextSibling);
+            }
+
+            function renderDots() {
+                if (!dotsWrap) return;
+                dotsWrap.textContent = "";
+                dots = [];
+                var slides = getVisibleSlides();
+                slides.forEach(function (slide, idx) {
+                    var d = document.createElement("button");
+                    d.type = "button";
+                    d.className = "hs-slide-dot" + (idx === 0 ? " is-active" : "");
+                    d.setAttribute("aria-label", "Go to slide " + (idx + 1));
+                    d.addEventListener("click", function () {
+                        tempPausedUntil = Date.now() + 6000;
+                        track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
+                    });
+                    dotsWrap.appendChild(d);
+                    dots.push(d);
+                });
+            }
+
+            function syncActiveDot() {
+                if (!dots.length) return;
+                var slides = getVisibleSlides();
+                var center = track.scrollLeft + track.clientWidth * 0.5;
+                var best = 0;
+                var bestDist = Infinity;
+                slides.forEach(function (s, idx) {
+                    var sc = (s.offsetLeft - track.offsetLeft) + s.offsetWidth * 0.5;
+                    var dist = Math.abs(sc - center);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        best = idx;
+                    }
+                });
+                dots.forEach(function (d, idx) {
+                    d.classList.toggle("is-active", idx === best);
+                });
+            }
+
+            function pauseTemporarily() {
+                tempPausedUntil = Date.now() + 5500;
+            }
+
+            track.addEventListener("touchstart", pauseTemporarily, { passive: true });
+            track.addEventListener("pointerdown", pauseTemporarily, { passive: true });
+            track.addEventListener("wheel", pauseTemporarily, { passive: true });
+            track.addEventListener("scroll", syncActiveDot, { passive: true });
+
+            renderDots();
+
+            window.setInterval(function () {
+                if (window.innerWidth > 640 || document.hidden || userPaused || Date.now() < tempPausedUntil) {
+                    return;
+                }
+                if (searchInput && document.activeElement === searchInput) {
+                    return;
+                }
+                var slides = getVisibleSlides();
+                if (slides.length < 2 || track.scrollWidth <= track.clientWidth + 8) {
+                    return;
+                }
+                var maxScroll = track.scrollWidth - track.clientWidth;
+                var step = slides[0].offsetWidth + 14;
+                var nextLeft = track.scrollLeft + step;
+                if (nextLeft >= maxScroll - 8 && track.scrollLeft >= maxScroll - 24) {
+                    track.scrollTo({ left: 0, behavior: "smooth" });
+                } else {
+                    track.scrollTo({ left: Math.min(nextLeft, maxScroll), behavior: "smooth" });
+                }
+            }, intervalMs);
+        }
+
+        setupMobileAutoSlide(".featured-row", 3200, true);
+        setupMobileAutoSlide(".nidar-tools-grid", 3800, false);
     });
 }());
