@@ -3,819 +3,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
 
-  <title>Free Background Remover — Transparent PNG in Seconds</title>
-
-  <meta
-    name="description"
-    content="Remove photo backgrounds online free and download crisp transparent PNGs. No signup, no watermark, fast processing right in your browser."
-  >
-
-  <meta
-    name="keywords"
-    content="background remover, remove image background, transparent background, PNG background remover"
-  >
+  <title>Pro Background Remover Studio — Transparent PNG, Bokeh &amp; Touch-Up</title>
+  <meta name="description" content="Remove photo backgrounds free in your browser with Pro controls: Before/After slider, Erase & Restore brush, gradients, portrait bokeh, drop shadow, white outline, and PNG/JPG/WebP export.">
+  <meta name="keywords" content="background remover, remove image background, transparent PNG, bokeh background, sticker outline, free background remover online">
 
   <link rel="canonical" href="https://nidartools.com/background-remover/">
   <link rel="stylesheet" href="/assets/css/common.min.css?v=20270102b" data-nidar-common-css="true">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20270102e">
+  <link rel="stylesheet" href="/hardware-blog/hardware-reco.css?v=20270101">
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
 
-    <!-- Open Graph & Twitter Card (auto-synced) -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="niDar Tools">
-    <meta property="og:title" content="Free Background Remover — Transparent PNG in Seconds">
-    <meta property="og:description" content="Remove photo backgrounds online free and download crisp transparent PNGs. No signup, no watermark, fast processing right in your browser.">
-    <meta property="og:url" content="https://nidartools.com/background-remover/">
-    <meta property="og:image" content="https://nidartools.com/assets/images/nidar-logo.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free Background Remover — Transparent PNG in Seconds">
-    <meta name="twitter:description" content="Remove photo backgrounds online free and download crisp transparent PNGs. No signup, no watermark, fast processing right in your browser.">
-    <meta name="twitter:image" content="https://nidartools.com/assets/images/nidar-logo.png">
-    <!-- Structured Data (auto-synced) -->
-    <script type="application/ld+json">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="niDar Tools">
+  <meta property="og:title" content="Pro Background Remover Studio — Free Online | niDar Tools">
+  <meta property="og:description" content="Instant browser cutout with Before/After slider, manual brush touch-up, solid/gradient/bokeh backgrounds, shadows, and sticker outlines. Zero watermark.">
+  <meta property="og:url" content="https://nidartools.com/background-remover/">
+  <meta property="og:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pro Background Remover Studio — niDar Tools">
+  <meta name="twitter:description" content="Free AI background remover with Pro canvas controls, brush touch-up, bokeh, and gradients.">
+  <meta name="twitter:image" content="https://nidartools.com/assets/images/nidar-logo.png">
+
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Free Background Remover – Transparent PNG in Seconds | niDar Tools",
-      "description": "Remove image backgrounds instantly and create clean transparent PNGs. Free, fast, and works directly in your browser.",
+      "name": "Pro Background Remover Studio | niDar Tools",
+      "description": "Remove image backgrounds free directly in your browser with Before/After comparison, Erase/Restore touch-up brush, bokeh, gradients, shadows, and PNG/JPG/WebP export.",
       "url": "https://nidartools.com/background-remover/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "niDar Tools",
-        "url": "https://nidartools.com/"
-      }
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "niDar Tools", "url": "https://nidartools.com/" }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://nidartools.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Background Remover",
-          "item": "https://nidartools.com/background-remover/"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nidartools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Background Remover Studio", "item": "https://nidartools.com/background-remover/" }
       ]
     }
   ]
 }
-    </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What file format do I get after removing the background?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You download a high-quality PNG file with a transparent background that drops cleanly onto any design or presentation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this background remover free with no watermark?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It is completely free to use with no account signup and zero watermarks on downloads."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What photos work best for automatic cutout?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Photos with clear lighting, a distinct subject, and minimal clutter behind hair or edges produce the sharpest results."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my personal photos kept private?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Processing runs inside your browser, keeping your portraits and product photos on your device."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I change the background to white for a passport photo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "After removing the background, you can use our Image Resizer to resize and place your photo on a clean background for forms."
-      }
-    }
-  ]
-}
-    </script>
-    <link rel="stylesheet" href="/hardware-blog/hardware-reco.css?v=20270101">
+  </script>
 </head>
-
 <body>
-<!-- COMMON HEADER -->
-<div id="site-header"></div>
+  <div id="site-header"></div>
 
-  <main class="background-remover-page">
-
-    <!-- =====================================================
-         HERO
-         ===================================================== -->
-
-    <section class="tool-hero">
-
-      <div class="tool-badge">
-        ✨ AI Image Tool
-      </div>
-
-      <h1>
-        Background Remover
-      </h1>
-
-      <p>
-        Remove backgrounds from your images and create
-        clean transparent PNGs in a few clicks.
-      </p>
-
-    </section>
-
-
-    <!-- =====================================================
-         UPLOAD SECTION
-         ===================================================== -->
-
-    <section class="upload-section">
-
-      <div
-        class="upload-zone"
-        id="uploadZone"
-        tabindex="0"
-        role="button"
-        aria-label="Upload image"
-      >
-
-        <div class="upload-icon">
-          🖼️
+  <main class="br-page">
+    <div class="br-container">
+      <header class="br-hero">
+        <span class="br-badge">✨ PRO Optical Cutout Studio</span>
+        <h1>Background Remover <span>Pro Studio</span></h1>
+        <p>Remove photo backgrounds cleanly in your browser — then fine-tune edges with a manual brush, compare Before/After, add gradients, portrait bokeh, drop shadows, or white sticker outlines.</p>
+        <div class="br-feature-pills">
+          <span class="br-pill">🔍 Before / After Slider</span>
+          <span class="br-pill">🖌️ Erase &amp; Restore Brush</span>
+          <span class="br-pill">🎨 Gradients &amp; Bokeh</span>
+          <span class="br-pill">💎 Shadows &amp; Sticker Outline</span>
+          <span class="br-pill">🔒 100% Private • No Upload</span>
         </div>
+      </header>
 
-        <h2>
-          Upload Your Image
-        </h2>
+      <!-- UPLOAD STAGE -->
+      <section class="br-upload-wrap" id="uploadSection">
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+        <input type="file" id="bgImageInput" accept="image/jpeg,image/png,image/webp" hidden>
 
-        <p>
-          Drag & drop an image here or select one from your device.
-        </p>
+        <div class="br-dropzone" id="uploadZone" role="button" tabindex="0" aria-label="Upload an image to remove background">
+          <div class="br-drop-icon">🖼️</div>
+          <h2>Drop your photo here to enter the Pro Studio</h2>
+          <p>Supports JPG, PNG &amp; WebP up to 15 MB • Runs locally with zero watermark</p>
+          <button type="button" id="selectImageBtn" class="br-btn br-btn-primary br-btn-lg">
+            📤 Choose Photo
+          </button>
+        </div>
+      </section>
 
-        <button
-          type="button"
-          id="selectImageBtn"
-          class="primary-btn"
-        >
-          Select Image
-        </button>
-
-        <span class="upload-hint">
-          JPG, JPEG, PNG or WEBP • Max 20 MB
-        </span>
-
-        <input
-          type="file"
-          id="imageInput"
-          accept="image/jpeg,image/jpg,image/png,image/webp"
-          hidden
-        >
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         WORKSPACE
-         ===================================================== -->
-
-    <section
-      class="workspace"
-      id="workspace"
-      hidden
-    >
-
-      <!-- ORIGINAL IMAGE -->
-
-      <div class="panel">
-
-        <div class="panel-heading">
-
-          <div class="step-number">
-            01
+      <!-- PRO STUDIO WORKSHOP -->
+      <section class="br-studio" id="studioSection" hidden>
+        <!-- Left: Canvas Workshop -->
+        <div class="br-card">
+          <div class="br-canvas-head">
+            <div class="br-step-tag">
+              <span class="br-step-num">01</span>
+              <span>Interactive Studio Canvas</span>
+            </div>
+            <div class="br-view-modes">
+              <button type="button" id="viewResultBtn" class="br-btn br-btn-glass is-active">Result</button>
+              <button type="button" id="viewCompareBtn" class="br-btn br-btn-glass">↔ Before / After</button>
+              <button type="button" id="viewBrushBtn" class="br-btn br-btn-glass">🖌️ Touch-Up</button>
+            </div>
           </div>
 
-          <div>
-            <h2>
-              Original Image
-            </h2>
-
-            <p>
-              Your uploaded image
-            </p>
+          <div class="br-stage" id="brStage">
+            <div class="br-stage-inner">
+              <canvas id="resultCanvas"></canvas>
+              <div class="br-compare-clip" id="compareClip" style="display:none;">
+                <img id="compareBefore" class="br-compare-before" alt="Original photo">
+              </div>
+              <div class="br-compare-handle" id="compareHandle" style="display:none; left:50%;">
+                <div class="br-compare-knob">↔</div>
+              </div>
+              <span class="br-compare-label br-label-before" id="lblBefore" style="display:none;">Before</span>
+              <span class="br-compare-label br-label-after" id="lblAfter" style="display:none;">After</span>
+            </div>
           </div>
 
-        </div>
-
-
-        <div class="image-preview-box">
-
-          <img
-            id="originalPreview"
-            src=""
-            alt="Original image preview"
-          >
-
-          <div
-            class="preview-placeholder"
-            id="originalPlaceholder"
-          >
-            Original preview
+          <!-- Brush Touch-up Bar -->
+          <div class="br-brush-bar" id="brushBar" hidden>
+            <div class="br-brush-group">
+              <button type="button" id="brushEraseBtn" class="br-btn br-btn-glass is-active">🧽 Erase</button>
+              <button type="button" id="brushRestoreBtn" class="br-btn br-btn-glass">🩹 Restore</button>
+            </div>
+            <div class="br-brush-group" style="flex:1; min-width:150px;">
+              <label for="brushSizeInput" style="font-size:0.78rem;font-weight:700;">Size: <span id="brushSizeVal">28 px</span></label>
+              <input type="range" id="brushSizeInput" min="8" max="80" value="28">
+            </div>
+            <div class="br-brush-group">
+              <button type="button" id="undoBrushBtn" class="br-btn br-btn-glass" disabled>↩ Undo</button>
+              <button type="button" id="resetMaskBtn" class="br-btn br-btn-danger">Reset Mask</button>
+            </div>
           </div>
 
-        </div>
-
-
-        <div class="image-info">
-
-          <span id="originalName">
-            Image
-          </span>
-
-          <span id="originalDimensions">
-            0 × 0 px
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <!-- RESULT IMAGE -->
-
-      <div class="panel">
-
-        <div class="panel-heading">
-
-          <div class="step-number">
-            02
+          <!-- Progress -->
+          <div class="br-progress-card" id="progressCard" hidden>
+            <div class="br-progress-top">
+              <span id="progressMessage">Preparing image...</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="br-progress-track">
+              <div class="br-progress-fill" id="progressBar"></div>
+            </div>
           </div>
 
-          <div>
-            <h2>
-              Removed Background
-            </h2>
+          <div class="br-meta-row">
+            <span id="metaDims">—</span>
+            <span id="metaStatus">Ready</span>
+            <span id="metaSize">—</span>
+          </div>
+        </div>
 
-            <p>
-              Transparent result preview
-            </p>
+        <!-- Right: Glossy Pro Controls -->
+        <aside class="br-card" aria-label="Pro Studio Controls">
+          <div class="br-panel-section">
+            <h2 class="br-panel-title">02 • Background &amp; Studio Backdrop</h2>
+            <div class="br-swatches" role="group" aria-label="Solid backgrounds">
+              <button type="button" class="br-swatch br-swatch-trans is-active" data-bg-type="transparent" title="Transparent"></button>
+              <button type="button" class="br-swatch" data-bg-type="solid" data-color="#ffffff" style="background:#ffffff;" title="White (Passport)"></button>
+              <button type="button" class="br-swatch" data-bg-type="solid" data-color="#0f172a" style="background:#0f172a;" title="Deep Black"></button>
+              <button type="button" class="br-swatch" data-bg-type="solid" data-color="#2563eb" style="background:#2563eb;" title="Passport Blue"></button>
+              <button type="button" class="br-swatch" data-bg-type="solid" data-color="#0f766e" style="background:#0f766e;" title="Studio Teal"></button>
+              <button type="button" class="br-swatch" data-bg-type="blur" style="background:linear-gradient(135deg,#cbd5e1,#64748b);" title="Portrait Bokeh Blur"></button>
+            </div>
+            <div class="br-swatches" role="group" aria-label="Gradient backgrounds">
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="ocean" style="background:linear-gradient(135deg,#0f766e,#0284c7);" title="Ocean Gradient"></button>
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="sunset" style="background:linear-gradient(135deg,#f97316,#e11d48);" title="Sunset Gradient"></button>
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="slate" style="background:linear-gradient(135deg,#0f172a,#334155);" title="Slate Pro"></button>
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="mint" style="background:linear-gradient(135deg,#14b8a6,#bae6fd);" title="Mint Glow"></button>
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="gold" style="background:linear-gradient(135deg,#f59e0b,#fef3c7);" title="Royal Gold"></button>
+              <button type="button" class="br-swatch" data-bg-type="gradient" data-grad="rose" style="background:linear-gradient(135deg,#fb7185,#fae8ff);" title="Soft Rose"></button>
+            </div>
+            <div class="br-color-row">
+              <input type="color" id="customColorPicker" class="br-color-picker" value="#0f766e" aria-label="Custom background color">
+              <button type="button" id="uploadBgBtn" class="br-btn br-btn-glass" style="flex:1;min-height:36px;padding:6px 10px;font-size:0.8rem;">
+                🌄 Custom BG Photo
+              </button>
+            </div>
+            <div class="br-slider-field" id="blurRow" style="display:none;margin-top:10px;">
+              <div class="br-slider-label">Bokeh Blur Strength <span id="bgBlurVal">12 px</span></div>
+              <input type="range" id="bgBlurInput" min="4" max="24" value="12">
+            </div>
           </div>
 
-        </div>
-
-
-        <div
-          class="image-preview-box checkerboard"
-          id="resultPreviewBox"
-        >
-
-          <img
-            id="resultPreview"
-            src=""
-            alt="Background removed image preview"
-          >
-
-          <div
-            class="preview-placeholder"
-            id="resultPlaceholder"
-          >
-            Result will appear here
+          <div class="br-panel-section">
+            <h2 class="br-panel-title">03 • Edge &amp; Subject Effects</h2>
+            <div class="br-slider-field">
+              <div class="br-slider-label">Edge Feather (Smoothness) <span id="featherVal">1.5 px</span></div>
+              <input type="range" id="featherInput" min="0" max="6" step="0.5" value="1.5">
+            </div>
+            <div class="br-slider-field">
+              <div class="br-slider-label">Soft Drop Shadow <span id="shadowVal">0 px</span></div>
+              <input type="range" id="shadowInput" min="0" max="36" step="2" value="0">
+            </div>
+            <div class="br-slider-field">
+              <div class="br-slider-label">White Sticker Outline <span id="outlineVal">0 px</span></div>
+              <input type="range" id="outlineInput" min="0" max="16" step="1" value="0">
+            </div>
           </div>
 
-        </div>
-
-
-        <div class="image-info">
-
-          <span id="resultDimensions">
-            —
-          </span>
-
-          <span id="resultSize">
-            —
-          </span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         SETTINGS
-         ===================================================== -->
-
-    <section
-      class="settings-section"
-      id="settingsSection"
-      hidden
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          CUSTOMIZE
-        </span>
-
-        <h2>
-          Result Settings
-        </h2>
-
-        <p>
-          Adjust the appearance of your background-removed image.
-        </p>
-
-      </div>
-
-
-      <div class="settings-grid">
-
-        <div class="setting-card">
-
-          <label for="backgroundMode">
-            Background
-          </label>
-
-          <select id="backgroundMode">
-
-            <option value="transparent" selected>
-              Transparent
-            </option>
-
-            <option value="white">
-              White
-            </option>
-
-            <option value="black">
-              Black
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div class="setting-card">
-
-          <label for="outputFormat">
-            Output Format
-          </label>
-
-          <select id="outputFormat">
-
-            <option value="png" selected>
-              PNG
-            </option>
-
-            <option value="webp">
-              WEBP
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div class="setting-card">
-
-          <label for="outputQuality">
-            Quality
-          </label>
-
-          <select id="outputQuality">
-
-            <option value="1">
-              Maximum
-            </option>
-
-            <option value="0.9" selected>
-              High
-            </option>
-
-            <option value="0.8">
-              Medium
-            </option>
-
-          </select>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         PROCESS ACTION
-         ===================================================== -->
-
-    <section
-      class="process-section"
-      id="processSection"
-      hidden
-    >
-
-      <div class="process-card">
-
-        <div class="process-icon">
-          ✨
-        </div>
-
-        <div class="process-content">
-
-          <h2>
-            Ready to Remove Background
-          </h2>
-
-          <p id="processMessage">
-            Your image is ready for processing.
-          </p>
-
-        </div>
-
-        <button
-          type="button"
-          id="removeBackgroundBtn"
-          class="primary-btn large-btn"
-        >
-          Remove Background
-        </button>
-
-      </div>
-
-
-      <!-- PROGRESS -->
-
-      <div
-        class="progress-section"
-        id="progressSection"
-        hidden
-      >
-
-        <div class="progress-header">
-
-          <span>
-            Processing image...
-          </span>
-
-          <strong id="progressPercent">
-            0%
-          </strong>
-
-        </div>
-
-        <div class="progress-track">
-
-          <div
-            class="progress-bar"
-            id="progressBar"
-          ></div>
-
-        </div>
-
-        <p id="progressMessage">
-          Preparing image...
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         RESULT ACTIONS
-         ===================================================== -->
-
-    <section
-      class="result-section"
-      id="resultSection"
-      hidden
-    >
-
-      <div class="result-success">
-
-        <div class="success-icon">
-          ✓
-        </div>
-
-        <div>
-
-          <h2>
-            Background Removed Successfully
-          </h2>
-
-          <p id="resultSummary">
-            Your transparent image is ready.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="result-actions">
-
-        <a
-          id="downloadBtn"
-          class="primary-btn download-btn"
-          href="#"
-          download="nidar-background-removed.png"
-        >
-          ⬇ Download Image
-        </a>
-
-        <button
-          type="button"
-          id="processAgainBtn"
-          class="secondary-btn"
-        >
-          ↻ Process Again
-        </button>
-
-        <button
-          type="button"
-          id="startOverBtn"
-          class="secondary-btn"
-        >
-          Start Over
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         HOW TO USE
-         ===================================================== -->
-
-    <section class="info-section">
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          HOW IT WORKS
-        </span>
-
-        <h2>
-          How to Remove an Image Background?
-        </h2>
-
-        <p>
-          Remove unwanted backgrounds in three simple steps.
-        </p>
-
-      </div>
-
-
-      <div class="steps-grid">
-
-        <article class="info-card">
-
-          <span class="info-number">
-            01
-          </span>
-
-          <h3>
-            Upload Image
-          </h3>
-
-          <p>
-            Select a JPG, PNG or WEBP image from your device.
-          </p>
-
+          <div class="br-panel-section">
+            <h2 class="br-panel-title">04 • Aspect Ratio &amp; Export</h2>
+            <div class="br-ratio-chips" style="margin-bottom:12px;">
+              <button type="button" class="br-ratio-chip is-active" data-ratio="original">Original</button>
+              <button type="button" class="br-ratio-chip" data-ratio="1:1">1:1 Square</button>
+              <button type="button" class="br-ratio-chip" data-ratio="4:5">4:5 Portrait</button>
+              <button type="button" class="br-ratio-chip" data-ratio="16:9">16:9 Banner</button>
+              <button type="button" class="br-ratio-chip" data-ratio="passport">Passport</button>
+            </div>
+            <div class="br-select-row">
+              <div class="br-select-field">
+                <label for="outputFormat">Format</label>
+                <select id="outputFormat">
+                  <option value="png">PNG (Transparent)</option>
+                  <option value="webp">WebP (Smallest)</option>
+                  <option value="jpeg">JPG (Solid BG)</option>
+                </select>
+              </div>
+              <div class="br-select-field">
+                <label for="outputQuality">Quality</label>
+                <select id="outputQuality">
+                  <option value="1">High (Best)</option>
+                  <option value="0.9">Balanced (90%)</option>
+                  <option value="0.78">Compact (78%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="br-action-stack">
+            <button type="button" id="removeBgBtn" class="br-btn br-btn-primary br-btn-lg">
+              ✨ Remove Background
+            </button>
+            <button type="button" id="downloadBtn" class="br-btn br-btn-download br-btn-lg">
+              ⬇ Download HD Image
+            </button>
+            <div class="br-action-row">
+              <button type="button" id="changePhotoBtn" class="br-btn br-btn-glass">📷 Change Photo</button>
+              <button type="button" id="resetAllBtn" class="br-btn br-btn-danger">Start Over</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- STUDIO HIGHLIGHTS -->
+      <section class="br-info-grid" aria-label="Studio highlights">
+        <article class="br-info-card">
+          <span>⚡</span>
+          <h3>Instant Re-Styling</h3>
+          <p>Change backgrounds, gradients, shadows, or sticker outlines instantaneously without re-running the cutout model.</p>
         </article>
-
-
-        <article class="info-card">
-
-          <span class="info-number">
-            02
-          </span>
-
-          <h3>
-            Remove Background
-          </h3>
-
-          <p>
-            Start the background removal process and wait for the result.
-          </p>
-
+        <article class="br-info-card">
+          <span>🖌️</span>
+          <h3>Manual Brush Touch-Up</h3>
+          <p>Fine-tune hair, collars, or tricky corners with Erase &amp; Restore brushes, Undo history, and edge feathering.</p>
         </article>
-
-
-        <article class="info-card">
-
-          <span class="info-number">
-            03
-          </span>
-
-          <h3>
-            Download PNG
-          </h3>
-
-          <p>
-            Download your image with a transparent background.
-          </p>
-
+        <article class="br-info-card">
+          <span>🔒</span>
+          <h3>100% Browser Private</h3>
+          <p>Your personal and family photos never leave your device. Zero sign-ups, zero server storage, zero watermarks.</p>
         </article>
+      </section>
 
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         FEATURES
-         ===================================================== -->
-
-    <section class="features-section">
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          WHY NIDAR TOOLS
-        </span>
-
-        <h2>
-          Simple, Fast & Easy
-        </h2>
-
-      </div>
-
-
-      <div class="features-grid">
-
-        <div class="feature-card">
-
-          <span>
-            ✨
-          </span>
-
-          <h3>
-            Clean Results
-          </h3>
-
-          <p>
-            Create images ready for websites, products and designs.
-          </p>
-
-        </div>
-
-
-        <div class="feature-card">
-
-          <span>
-            ⚡
-          </span>
-
-          <h3>
-            Fast Processing
-          </h3>
-
-          <p>
-            Process your image through a simple and focused workflow.
-          </p>
-
-        </div>
-
-
-        <div class="feature-card">
-
-          <span>
-            🔒
-          </span>
-
-          <h3>
-            Privacy Friendly
-          </h3>
-
-          <p>
-            The tool is designed with browser-based image processing in mind.
-          </p>
-
-        </div>
-
-
-        <div class="feature-card">
-
-          <span>
-            📱
-          </span>
-
-          <h3>
-            Works Anywhere
-          </h3>
-
-          <p>
-            Use the tool on mobile, tablet or desktop devices.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         PRIVACY NOTE
-         ===================================================== -->
-
-    <section class="privacy-note">
-
-      <div class="privacy-icon">
-        🔒
-      </div>
-
-      <div>
-
-        <h3>
-          Your images stay under your control
-        </h3>
-
-        <p>
-          niDar Tools is designed to keep image processing
-          simple and privacy-friendly. No account is required
-          to use this tool.
-        </p>
-
-      </div>
-
-    </section>
-
-
-  
-        <section class="seo-guide-section" style="max-width:860px;margin:2.5rem auto 1.5rem;padding:1.75rem;border-radius:16px;background:#ffffff;border:1px solid #e2e8f0;color:#1e293b;line-height:1.7;text-align:left;">
-            <h2 style="margin-top:0;font-size:1.35rem;color:#0f172a;">Remove Image Backgrounds Online Free (Transparent PNG)</h2>
-
-        <p>Creating a clean cutout for a product photo, YouTube thumbnail, resume headshot, sticker, or social media banner no longer requires expensive software. The <strong>niDar Tools Background Remover</strong> creates crisp <strong>transparent PNG</strong> images right in your browser without signup, watermarks, or server storage.</p>
+      <!-- SEO GUIDE & FAQ -->
+      <section class="seo-guide-section" style="max-width:920px;margin:2rem auto 1.5rem;padding:1.75rem;border-radius:20px;background:#ffffff;border:1px solid #e2e8f0;color:#1e293b;line-height:1.7;text-align:left;">
+        <h2 style="margin-top:0;font-size:1.35rem;color:#0f172a;">Remove Image Backgrounds Online Free (Transparent PNG, Bokeh &amp; Stickers)</h2>
+        <p>Creating a clean cutout for a product photo, YouTube thumbnail, resume headshot, sticker, or social media banner no longer requires expensive software. The <strong>niDar Tools Background Remover Pro Studio</strong> creates crisp <strong>transparent PNG, WebP, and JPG</strong> images right in your browser without signup, watermarks, or server storage.</p>
         <h3>How to Get the Cleanest Cutout</h3>
         <ol>
-            <li>Upload a clear JPG, PNG, or WebP photo with good lighting and contrast between the subject and background.</li>
-            <li>Let the tool separate the foreground subject automatically.</li>
-            <li>Preview the result against the checkerboard transparency grid.</li>
-            <li>Download your transparent PNG ready for Canva, presentations, stores, or editors.</li>
+          <li>Upload a clear JPG, PNG, or WebP photo with good lighting and contrast between the subject and background.</li>
+          <li>Click <strong>Remove Background</strong> to separate the subject automatically.</li>
+          <li>Switch to <strong>Before / After</strong> to inspect edges, or use <strong>Touch-Up</strong> (Erase/Restore brush) for fine hair or corners.</li>
+          <li>Pick transparent, solid/passport colors, gradients, portrait bokeh, drop shadow, or a white sticker outline — then download!</li>
         </ol>
         <h3>Popular Uses</h3>
-        <p>Online sellers remove cluttered backgrounds for clean white or studio-style product listings. Job seekers tidy up profile pictures for LinkedIn and resumes, while creators cut out portraits for thumbnails and flyers. Afterward, you can convert or resize your cutout using our <a href="/image-resizer/">Image Resizer</a> or <a href="/icon-kit-generator/">Icon &amp; Favicon Kit Generator</a>.</p>
-            <h3 style="margin-top:1.4rem;color:#0f172a;">Frequently Asked Questions</h3>
-            <details style="margin-bottom:0.6rem;"><summary><strong>What file format do I get after removing the background?</strong></summary><p>You download a high-quality PNG file with a transparent background that drops cleanly onto any design or presentation.</p></details>
-            <details style="margin-bottom:0.6rem;"><summary><strong>Is this background remover free with no watermark?</strong></summary><p>Yes. It is completely free to use with no account signup and zero watermarks on downloads.</p></details>
-            <details style="margin-bottom:0.6rem;"><summary><strong>What photos work best for automatic cutout?</strong></summary><p>Photos with clear lighting, a distinct subject, and minimal clutter behind hair or edges produce the sharpest results.</p></details>
-            <details style="margin-bottom:0.6rem;"><summary><strong>Are my personal photos kept private?</strong></summary><p>Yes. Processing runs inside your browser, keeping your portraits and product photos on your device.</p></details>
-            <details style="margin-bottom:0.6rem;"><summary><strong>Can I change the background to white for a passport photo?</strong></summary><p>After removing the background, you can use our Image Resizer to resize and place your photo on a clean background for forms.</p></details>
-        </section>
-    
-        <section class="nidar-hw-reco" aria-label="Recommended Hardware">
-            <div class="nidar-hw-reco-head">
-                <h2 class="nidar-hw-reco-title">🛠️ Recommended Hardware: फोटो एडिटिंग व क्रिएशनसाठी उपयुक्त हार्डवेअर</h2>
-                <span class="nidar-hw-reco-ad">#ad</span>
-            </div>
-            <p>अधिक स्पष्ट प्रॉडक्ट फोटो आणि मोबाईलवरून जलद फाइल ट्रान्सफरसाठी आमचे टेक गाईड्स पहा: <small style="color:#475569;">(पुढील गाईड्समध्ये Cuelinks अ‍ॅफिलिएट लिंक्स असू शकतात.)</small></p>
-            <div class="nidar-hw-reco-links">
-                <a class="nidar-hw-reco-link" href="/hardware-blog/camera-webcam-cctv-guide/">📷 कॅमेरा व वेबकॅम गाईड</a>
-                <a class="nidar-hw-reco-link is-alt" href="/hardware-blog/usb-c-cable-fast-charger-guide/">🔌 USB-C केबल व चार्जर गाईड</a>
-            </div>
-        </section>
-    </main>
+        <p>Online sellers remove cluttered backgrounds for clean white or studio-style product listings. Job seekers tidy up profile pictures for LinkedIn and resumes, while creators cut out portraits for thumbnails and stickers. Afterward, resize your cutout using our <a href="/image-resizer/">Image Resizer</a>, <a href="/exam-photo-resizer/">Exam Photo Resizer</a>, or <a href="/icon-kit-generator/">Icon &amp; Favicon Kit Generator</a>.</p>
+        <h3 style="margin-top:1.4rem;color:#0f172a;">Frequently Asked Questions</h3>
+        <details style="margin-bottom:0.6rem;"><summary><strong>What file formats can I download?</strong></summary><p>PNG (transparent), WebP (smallest size), and JPG (automatically fills transparent areas with white).</p></details>
+        <details style="margin-bottom:0.6rem;"><summary><strong>Can I fix rough edges manually?</strong></summary><p>Yes! Switch to the Touch-Up tab and use Erase or Restore brushes with adjustable brush size and Undo.</p></details>
+        <details style="margin-bottom:0.6rem;"><summary><strong>Is this tool free with no watermark?</strong></summary><p>Yes. Completely free, zero account sign-up, and zero watermarks on downloads.</p></details>
+        <details style="margin-bottom:0.6rem;"><summary><strong>Are my personal photos kept private?</strong></summary><p>Yes. Processing runs locally inside your browser, keeping your portraits and family photos on your device.</p></details>
+        <details style="margin-bottom:0.6rem;"><summary><strong>Can I make a passport photo or YouTube sticker?</strong></summary><p>Yes! Select the Passport Blue/White swatch and Passport ratio, or add a White Sticker Outline for thumbnails.</p></details>
+      </section>
 
+      <section class="nidar-hw-reco" aria-label="Recommended Hardware">
+        <div class="nidar-hw-reco-head">
+          <h2 class="nidar-hw-reco-title">🛠️ Recommended Hardware: फोटो एडिटिंग व क्रिएशनसाठी उपयुक्त हार्डवेअर</h2>
+          <span class="nidar-hw-reco-ad">#ad</span>
+        </div>
+        <p>अधिक स्पष्ट प्रॉडक्ट फोटो आणि मोबाईलवरून जलद फाइल ट्रान्सफरसाठी आमचे टेक गाईड्स पहा: <small style="color:#475569;">(पुढील गाईड्समध्ये Cuelinks अ‍ॅफिलिएट लिंक्स असू शकतात.)</small></p>
+        <div class="nidar-hw-reco-links">
+          <a class="nidar-hw-reco-link" href="/hardware-blog/camera-webcam-cctv-guide/">📷 कॅमेरा व वेबकॅम गाईड</a>
+          <a class="nidar-hw-reco-link is-alt" href="/hardware-blog/usb-c-cable-fast-charger-guide/">🔌 USB-C केबल व चार्जर गाईड</a>
+        </div>
+      </section>
+    </div>
+  </main>
 
+  <div id="site-footer"></div>
   <script src="/assets/js/common.js?v=20270102"></script>
-<script src="script.js"></script>
-
-<!-- COMMON FOOTER -->
-<div id="site-footer"></div>
-
+  <script src="script.js?v=20270102e"></script>
 </body>
 </html>
