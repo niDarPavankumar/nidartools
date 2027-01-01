@@ -28,6 +28,7 @@ INFO_PAGES = {
     "/terms/",
     "/user-guide/",
     "/blog/",
+    "/hardware-blog/",
 }
 
 
@@ -56,7 +57,7 @@ def build_json_ld(route: str, title: str, desc: str) -> str:
         label = part.replace("-", " ").title()
         crumbs.append({"@type": "ListItem", "position": i, "name": label, "item": f"{BASE_URL}{acc}/"})
 
-    if route in CATEGORY_HUBS or route == "/blog/":
+    if route in CATEGORY_HUBS or route in {"/blog/", "/hardware-blog/"}:
         main_node = {
             "@type": "CollectionPage",
             "name": title,
@@ -64,7 +65,7 @@ def build_json_ld(route: str, title: str, desc: str) -> str:
             "url": page_url,
             "isPartOf": {"@type": "WebSite", "name": "niDar Tools", "url": f"{BASE_URL}/"},
         }
-    elif route.startswith("/blog/"):
+    elif route.startswith("/blog/") or route.startswith("/hardware-blog/"):
         main_node = {
             "@type": "BlogPosting",
             "headline": title,
@@ -135,7 +136,7 @@ def main():
             t_esc = escape(title, quote=True)
             d_esc = escape(desc, quote=True)
             u_esc = escape(page_url, quote=True)
-            og_type = "article" if route.startswith("/blog/") and route != "/blog/" else "website"
+            og_type = "article" if (route.startswith("/blog/") and route != "/blog/") or (route.startswith("/hardware-blog/") and route != "/hardware-blog/") else "website"
             snippets.append(
                 "    <!-- Open Graph & Twitter Card (auto-synced) -->\n"
                 f'    <meta property="og:type" content="{og_type}">\n'
@@ -163,7 +164,7 @@ def main():
 
         if route in CATEGORY_HUBS:
             hub_entries.append((title.split("|")[0].split("-")[0].strip(), page_url))
-        elif route not in INFO_PAGES and not route.startswith("/blog/"):
+        elif route not in INFO_PAGES and not route.startswith("/blog/") and not route.startswith("/hardware-blog/"):
             tool_entries.append((title.split("|")[0].split("–")[0].strip(), page_url))
 
     # Update sitemap.xml (add missing active pages, keep existing intact)
@@ -192,7 +193,7 @@ def main():
     llms_lines.extend(["", "## Available Tools"])
     for name, url in tool_entries:
         llms_lines.append(f"- [{name}]({url})")
-    llms_lines.extend(["", "## Guides & Info", f"- [User Guide]({BASE_URL}/user-guide/)", f"- [Blog]({BASE_URL}/blog/)", f"- [FAQ]({BASE_URL}/faq/)", f"- [Privacy Policy]({BASE_URL}/privacy-policy/)"])
+    llms_lines.extend(["", "## Guides & Info", f"- [User Guide]({BASE_URL}/user-guide/)", f"- [Finance Blog]({BASE_URL}/blog/)", f"- [Hardware Blog]({BASE_URL}/hardware-blog/)", f"- [FAQ]({BASE_URL}/faq/)", f"- [Privacy Policy]({BASE_URL}/privacy-policy/)"])
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
     # Ensure robots.txt blocks /scripts/ and /archive/

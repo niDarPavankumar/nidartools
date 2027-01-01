@@ -203,7 +203,17 @@
             ['Exam Photo Resizer', '/exam-photo-resizer/'],
             ['UPSC Photo Resizer', '/upsc-photo-resizer/'],
             ['IBPS Signature Resizer', '/ibps-signature-resizer/'],
-            ['MPSC Photo Size Maker', '/mpsc-photo-size-maker/']
+            ['MPSC Photo Size Maker', '/mpsc-photo-size-maker/'],
+            ['Finance Blog', '/blog/'],
+            ['Hardware Blog / Tech Guide (हार्डवेअर गाईड)', '/hardware-blog/'],
+            ['New Tech & Inventions Guide (नवीन तंत्रज्ञान व शोध)', '/hardware-blog/new-tech-inventions-awareness-guide/'],
+            ['Write for Us — Tech Blog (लेखक व्हा)', '/hardware-blog/write-for-us/'],
+            ['Budget Laptop Guide (बजेट लॅपटॉप गाईड)', '/hardware-blog/best-budget-laptop-guide/'],
+            ['USB-C Cable & GaN Fast Charger Guide (चार्जर गाईड)', '/hardware-blog/usb-c-cable-fast-charger-guide/'],
+            ['Keyboard & Mouse Buying Guide (कीबोर्ड व माऊस)', '/hardware-blog/keyboard-mouse-buying-guide/'],
+            ['Camera, Webcam & CCTV Guide (कॅमेरा व CCTV)', '/hardware-blog/camera-webcam-cctv-guide/'],
+            ['SSD & RAM Upgrade Guide (SSD व RAM अपग्रेड)', '/hardware-blog/ssd-ram-upgrade-guide/'],
+            ['Surge Protector & UPS Guide (UPS व सर्ज प्रोटेक्टर)', '/hardware-blog/surge-protector-ups-guide/']
         ];
 
         function showResults(query) {
