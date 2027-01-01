@@ -17,7 +17,7 @@ A suite of free, fast, privacy-focused online utility tools for images, PDFs, ca
 - [Free Base64 Encoder & Decoder Online](https://nidartools.com/base64-encoder-decoder/)
 - [Compound Interest & FIRE Calculator - Plan Early Retirement](https://nidartools.com/compound-interest-calculator/)
 - [Free Construction BOQ Calculator & House Cost Estimator (Material & Labor)](https://nidartools.com/construction-cost-estimator/)
-- [Free EMI Calculator](https://nidartools.com/emi-calculator/)
+- [EMI Calculator Free — Home, Car & Personal Loan EMI](https://nidartools.com/emi-calculator/)
 - [Exam Photo & Signature Resizer — SSC, UPSC, IBPS, MPSC](https://nidartools.com/exam-photo-resizer/)
 - [Free GST Calculator Online](https://nidartools.com/gst-calculator/)
 - [IBPS Signature & Photo Resizer Free (10KB](https://nidartools.com/ibps-signature-resizer/)
@@ -48,6 +48,7 @@ A suite of free, fast, privacy-focused online utility tools for images, PDFs, ca
 
 ## Guides & Info
 - [User Guide](https://nidartools.com/user-guide/)
-- [Blog](https://nidartools.com/blog/)
+- [Finance Blog](https://nidartools.com/blog/)
+- [Hardware Blog](https://nidartools.com/hardware-blog/)
 - [FAQ](https://nidartools.com/faq/)
 - [Privacy Policy](https://nidartools.com/privacy-policy/)
